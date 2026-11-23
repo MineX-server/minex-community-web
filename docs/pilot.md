@@ -3,7 +3,7 @@
 ## Current status
 
 The published repository accepts expressions of interest through its [Community interest request form](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml).
-Connected community gameplay is not enabled by this initial release.
+Connected community gameplay is not enabled for any community yet. The door package and protocol exist ([install.md](install.md)); a door works only after MineX registers and activates it by hand.
 An application can be reviewed while the integration is being completed; review does not mean the installation is active.
 
 The owner has selected **manual approval for the first connected pilot**.

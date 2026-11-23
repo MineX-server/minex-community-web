@@ -10,14 +10,14 @@ Piensa en cada VPS como otra **puerta de entrada** al mismo juego en la nube. Al
 
 *Un mundo compartido debería ser más grande que cualquiera de las webs que lo abren.*
 
-> **Qué funciona hoy:** este repositorio incluye una vista previa de instalación de código abierto, documentación y pruebas. Puedes ejecutar la vista previa en un ordenador o una VPS. **Todavía no abre el juego.** El cliente jugable y la conexión con MineX son trabajo pendiente; las primeras instalaciones conectadas necesitarán aprobación manual.
+> **Qué funciona hoy:** este repositorio incluye el **paquete de puerta** (`door/`): un pequeño servidor Node.js que sirve la página de tu comunidad con un botón **Jugar**. Jugar lleva al jugador a la web oficial de MineX, donde inicia sesión y juega en el mundo compartido de Londres. El protocolo ([protocolo de puertas](docs/door-protocol.md)) está construido en el lado de MineX y probado de principio a fin en una máquina de pruebas, **con aprobación manual**: una puerta funciona solo cuando MineX la registra y la activa, y MineX todavía no lo abrió al público. El juego corre en la web de MineX, no en tu VPS; alojar el juego dentro de la página de una comunidad («puerta fina») existe solo como piloto del protocolo. La vista previa de instalación anterior sigue aquí.
 
-## Cómo debería funcionar
+## Cómo funciona
 
-1. Una comunidad instala el futuro paquete web en su VPS.
-2. Un jugador entra en la web de esa comunidad.
-3. Inicia sesión en una página oficial de MineX.
-4. Su navegador entra en el MineX compartido, con los mismos mundos y jugadores.
+1. Una comunidad instala el paquete de puerta en su VPS ([guía de instalación](docs/install.md), en inglés; el Claude del operador puede seguir la skill `minex-door` incluida).
+2. Un jugador entra en la web de esa comunidad y pulsa Jugar.
+3. La página oficial de MineX dice «You are entering MineX through <tu comunidad>» y el jugador inicia sesión allí si hace falta.
+4. El juego se abre en la web de MineX, en el mismo mundo que todos. La web de la comunidad nunca ve el email, el código, la cookie ni la wallet del jugador.
 
 MineX mantiene el juego, las cuentas y los servicios sensibles. La web de una comunidad puede recibir jugadores, pero no aprobar operaciones de cuenta o wallet por ellos.
 
@@ -54,9 +54,9 @@ Si usas una VPS mediante SSH, sigue el [plan de pruebas en VPS](docs/vps-test-pl
 
 | Ahora | Objetivo |
 | --- | --- |
-| Vista previa pública, pruebas y plan de instalación | Paquete jugable para el navegador, revisado |
-| [Solicitudes de comunidades interesadas](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml) | Instalaciones aprobadas y conectadas a MineX |
-| MineX opera el juego compartido | Jugadores entrando desde muchas webs comunitarias |
+| Paquete de puerta, protocolo y pruebas; el lado de MineX construido y apagado hasta la aprobación | Puertas comunitarias aprobadas y abiertas a jugadores |
+| [Solicitudes de comunidades interesadas](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml) | Puertas registradas y activadas por MineX |
+| El juego corre en la web de MineX (puerta de enlace) | Opcionalmente, el juego dentro de la página de una comunidad, cuando el motor y las licencias lo permitan |
 
 La [hoja de ruta](docs/roadmap.md) muestra qué debemos construir y probar antes de poder decir «instálalo y juega». [@MineX-server](https://github.com/MineX-server) es el primer operador interesado registrado. Puedes [añadir tu comunidad a la lista](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml); una solicitud no activa por sí sola un servidor. Consulta el [proceso del piloto](docs/pilot.md).
 
@@ -70,4 +70,4 @@ Las webs pueden repartirse entre VPS independientes. Los mundos y las cuentas si
 
 Empieza por [CONTRIBUTING.md](CONTRIBUTING.md). Consulta la [arquitectura](docs/architecture.md), las [pruebas](docs/testing.md) y la [notificación de problemas de seguridad](SECURITY.md). Nunca publiques contraseñas, OTP, claves SSH ni datos de recuperación de wallets en una incidencia.
 
-Los archivos originales de este repositorio usan la [licencia MIT](LICENSE). La licencia no concede derechos sobre la marca MineX, servicios privados ni código o recursos de juego de terceros. Un futuro cliente jugable necesitará su propia revisión de dependencias y distribución.
+Los archivos originales de este repositorio usan la [licencia MIT](LICENSE). La licencia no concede derechos sobre la marca MineX, servicios privados ni código o recursos de juego de terceros. Este repositorio no contiene archivos del juego y una puerta nunca los copia: el juego lo sirve solo MineX.

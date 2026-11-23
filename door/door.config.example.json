@@ -1,0 +1,15 @@
+{
+  "doorId": "your-door-id",
+  "name": "Your Community",
+  "tagline": "Play MineX with our community.",
+  "about": "We are a community of MineX players. Play takes you to MineX's own website.",
+  "lang": "en",
+  "minexOrigin": "https://map.minex.gg",
+  "ownOrigin": "https://door.example.invalid",
+  "rootKey": "REPLACE_WITH_MINEX_ROOT_PUBLIC_KEY_FROM_MINEX",
+  "port": 8790,
+  "host": "127.0.0.1",
+  "keyFile": "door-key.pem",
+  "heartbeatMinutes": 5,
+  "thinPilot": false
+}

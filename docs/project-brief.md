@@ -14,8 +14,9 @@ If one community website goes away, the intended player experience is to use ano
 - A public, MIT-licensed installation preview and instructions.
 - A proposed architecture and plan for a manually approved first pilot.
 - Automated package checks and tests; a fresh clone smoke test was also run.
+- The door package (`door/`) and Door protocol v1: a community landing page whose Play button sends players through MineX's own sign-in and consent page into the shared London world, with the game served by MineX. MineX's side is built and tested on a test machine and stays off until MineX approves a door. See [door-protocol.md](door-protocol.md).
 
-The preview starts a small web page. It has no playable client, MineX login, game connection, or wallet function. [Testing details](testing.md) explain what the checks prove.
+The preview starts a small web page. It has no playable client, MineX login, game connection, or wallet function. The door package has no game client either: the game runs on MineX's website. [Testing details](testing.md) explain what the checks prove.
 
 ## What we want to deliver next
 

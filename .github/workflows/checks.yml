@@ -22,3 +22,5 @@ jobs:
         run: python3 tools/check_public.py
       - name: Run local tests
         run: python3 -m unittest discover -s tests -v
+      - name: Run door package tests
+        run: node --version && node --test door/test/

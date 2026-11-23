@@ -1,7 +1,17 @@
 # Security reporting and scope
 
-The supported content in this initial release is the documentation, local preview, and repository tools.
-The connected community client and central admission integration are not released here.
+The supported content is the documentation, the local preview, the door package (`door/`) and the repository tools.
+MineX's side of the door protocol is not in this repository.
+
+## Trust model
+
+Doors are **untrusted by design**. A door operator controls the door's website and can change this package; the protocol
+gives the door nothing it could reuse. In the link door tier the door receives nothing from MineX about the player at all;
+sign-in, consent and the game run on MineX's own website. The door's key signs only its heartbeat. Changing the door's
+code cannot reach accounts, wallets, items or MineX's sensitive services. See [door-protocol.md](docs/door-protocol.md).
+
+For operators: keep `door/door-key.pem` private (mode 0600), run the door as its own user behind HTTPS, and do not add
+third-party scripts to the landing page. For players: MineX never asks for an email or code on a door's website.
 
 ## Report privately
 

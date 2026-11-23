@@ -10,14 +10,14 @@ Think of each VPS as another **doorway** to the same game in the cloud. It hosts
 
 *A shared world should be bigger than any one website that opens it.*
 
-> **What works today:** this repository has an open-source installation preview, documentation, and tests. You can run the preview on a computer or VPS. **It cannot launch the game yet.** The playable client and connection to MineX are future work, and the first connected installations will need manual approval.
+> **What works today:** this repository has the **door package** (`door/`): a small Node.js server that serves your community's own landing page with a **Play** button. Play sends the player to MineX's own website, where they sign in and play in the shared London world. The protocol behind it ([door protocol](docs/door-protocol.md)) is built on MineX's side and tested end to end on a test machine, **behind manual approval**: a door works only after MineX registers and activates it, and MineX has not opened this to the public yet. The game itself runs on MineX's website, not on your VPS; hosting the game inside a community page (a "thin door") exists only as a protocol pilot. The older installation preview is still here.
 
-## How it should work
+## How it works
 
-1. A community installs the future web package on its VPS.
-2. A player visits that community's website.
-3. The player signs in on an official MineX page.
-4. The browser joins the shared MineX game. The player sees the same worlds and other players.
+1. A community installs the door package on its VPS ([install guide](docs/install.md); an operator's Claude can follow the included `minex-door` skill).
+2. A player visits that community's website and presses Play.
+3. MineX's own page says "You are entering MineX through <your community>", and the player signs in there if needed.
+4. The game opens on MineX's website, in the same world as everyone else. The community's site never sees the player's email, code, cookie or wallet.
 
 MineX runs the shared game, accounts, and sensitive services. A community website can welcome players, but it cannot approve account or wallet actions for them.
 
@@ -54,9 +54,9 @@ For an SSH tunnel to a VPS, follow the [VPS test plan](docs/vps-test-plan.md). T
 
 | Now | Goal |
 | --- | --- |
-| Public preview, tests, and installation plan | A reviewed, playable browser package |
-| [Community interest requests](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml) | Approved VPS installations connected to MineX |
-| Shared game operated by MineX | Players joining it from many community websites |
+| Door package, protocol and tests; MineX's side built and off until approval | Approved community doors open to players |
+| [Community interest requests](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml) | Doors registered and activated by MineX |
+| The game runs on MineX's website (link door) | Optionally, the game inside a community page, once the engine and licences allow it |
 
 The [roadmap](docs/roadmap.md) lists the work and tests needed before we can say “install it and play.” [@MineX-server](https://github.com/MineX-server) is the first recorded interested operator. You can [add your community to the interest list](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml); a request does not activate a server by itself. See the [pilot process](docs/pilot.md).
 
@@ -70,4 +70,4 @@ Hosting can be spread across independent VPS providers. The worlds and account a
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). See [architecture](docs/architecture.md), [testing](docs/testing.md), and [security reporting](SECURITY.md) for details. Never post passwords, OTPs, SSH keys, or wallet recovery information in an issue.
 
-The original files in this repository use the [MIT License](LICENSE). The license does not grant rights to MineX branding, private services, or third-party game code and assets. Any future playable client needs its own dependency and distribution review.
+The original files in this repository use the [MIT License](LICENSE). The license does not grant rights to MineX branding, private services, or third-party game code and assets. This repository contains no game files, and a door never copies them: the game is served by MineX only.

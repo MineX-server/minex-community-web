@@ -6,14 +6,20 @@ Items marked as available are present in this repository; connected features nee
 | Stage | Deliverable | Exit evidence | Status |
 | --- | --- | --- | --- |
 | 0. Public foundation | README, architecture, manual-pilot process, preview and checks | Public clean clone, local tests, and GitHub Actions pass | Published and verified |
-| 1. Distribution contract | Inventory of client artifacts, dependencies, versions and public scope | Reviewed package contains only distributable components | Planned |
-| 2. Account and admission | Official sign-in handoff and installation-scoped game access | Correct account joins; unauthorized and revoked installations are rejected | Planned |
+| 1. Distribution contract | Inventory of client artifacts, dependencies, versions and public scope | Reviewed package contains only distributable components | Decided for v1: doors distribute no game files; the game is served by MineX |
+| 2. Account and admission | Official sign-in handoff and installation-scoped game access | Correct account joins; unauthorized and revoked installations are rejected | Built (Door protocol v1, link door) and tested on a test machine; off until MineX approves a door |
 | 3. Independent approvals | Official review and authorization for all sensitive operations reachable from the game | Modified frontend cannot authorize an operation by itself | Required before a connected community pilot |
-| 4. VPS package | Repeatable installation and HTTPS setup for the agreed artifacts | Fresh external machine reproduces installation from public instructions | Planned |
+| 4. VPS package | Repeatable installation and HTTPS setup for the agreed artifacts | Fresh external machine reproduces installation from public instructions | Door package, install guide and Claude skill published; a fresh external machine test is still to do |
 | 5. Small manual pilot | One approved operator and a small agreed test group | Players share a MineX world; events and reconnects remain clear | Planned |
 | 6. More communities | Measured capacity, updates, and support workflow | Several installations operate within central allocations | Planned |
 | 7. Optional self-service | Automated low-limit registration and domain verification | Abuse, suspension, and quota tests pass | Future decision |
 | 8. Optional hosting transition | Community-hosted play with official account and approval pages retained | No hidden dependency on the official playable website | Future decision |
+
+## Next
+
+- A fresh external VPS installation from [install.md](install.md) alone.
+- The first manually approved door, with a small agreed test group (stage 5).
+- The thin game door (the game inside a community page): only if the engine can load its files from MineX and the licences allow it; until then a protocol pilot.
 
 ## First implementation priorities
 
