@@ -32,7 +32,7 @@ is the order of work.
 
 1. **Prerequisites.** Check `node --version` (20 or later), `git --version`, and that the operator's domain resolves
    to this VPS (`getent hosts <domain>`). Choose a reverse proxy with the operator (Caddy is the simplest).
-2. **Get the code** into `/opt/minex-door` (`docs/install.md` §2) and run `node --test door/test/`. All tests must pass.
+2. **Get the code** into `/opt/minex-door` (`docs/install.md` §2) and run `node --test door/test/door.test.mjs`. All tests must pass.
 3. **Configure.** Copy `door/door.config.example.json` to `door/door.config.json`; fill `doorId`, `name`, `tagline`,
    `about`, `lang`, `ownOrigin` (`https://<domain>`, no trailing slash), `rootKey`, `port` with the operator.
    `minexOrigin` stays `https://map.minex.gg`; `thinPilot` stays `false` unless MineX asked for a pilot test.
@@ -52,7 +52,7 @@ is the order of work.
 
 ## Update
 
-`cd /opt/minex-door && git pull --ff-only && node --test door/test/ && sudo systemctl restart minex-door`, then step 7.
+`cd /opt/minex-door && git pull --ff-only && node --test door/test/door.test.mjs && sudo systemctl restart minex-door`, then step 7.
 Read the diff of `door/` before restarting and summarise it for the operator.
 
 ## Uninstall

@@ -18,7 +18,7 @@ The protocol is described in [door-protocol.md](door-protocol.md).
 sudo mkdir -p /opt/minex-door && sudo chown "$USER" /opt/minex-door
 git clone https://github.com/MineX-server/minex-community-web.git /opt/minex-door
 cd /opt/minex-door
-node --test door/test/
+node --test door/test/door.test.mjs
 ```
 
 ## 3. Configure
@@ -122,7 +122,7 @@ says "You are entering MineX through <your name>".
 ## 8. Update
 
 ```bash
-cd /opt/minex-door && git pull --ff-only && node --test door/test/ && sudo systemctl restart minex-door
+cd /opt/minex-door && git pull --ff-only && node --test door/test/door.test.mjs && sudo systemctl restart minex-door
 ```
 
 Your `door.config.json` and `door-key.pem` are not tracked by Git and survive updates.

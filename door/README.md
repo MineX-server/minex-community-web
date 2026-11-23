@@ -10,6 +10,6 @@ No dependencies, Node.js 20 or later. It holds no MineX credentials and serves n
 | `door.config.example.json` | copy to `door.config.json` (not tracked) and fill in |
 | `public/door.css` | the landing page's style (change it freely) |
 | `public/thin-core.js`, `public/thin.js` | the thin-door protocol pilot page (`/pilot/thin`), off unless `thinPilot` is true |
-| `test/door.test.mjs` | `node --test door/test/` |
+| `test/door.test.mjs` | `node --test door/test/door.test.mjs` |
 
 Install: [docs/install.md](../docs/install.md). Protocol: [docs/door-protocol.md](../docs/door-protocol.md).

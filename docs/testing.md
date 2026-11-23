@@ -10,7 +10,7 @@ python3 -m unittest discover -s tests -v
 The door package has its own tests (Node.js 20 or later, no packages):
 
 ```bash
-node --test door/test/
+node --test door/test/door.test.mjs
 ```
 
 `tests/test_door_node.py` runs them as part of the Python suite when Node.js is installed.

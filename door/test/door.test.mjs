@@ -1,4 +1,4 @@
-// The door package's own checks (node --test door/test): configuration, signatures (a tampered key list, status or
+// The door package's own checks (node --test door/test/door.test.mjs): configuration, signatures (a tampered key list, status or
 // root is refused), page headers, the landing page in every state, the thin pilot's callback checks. Local only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
