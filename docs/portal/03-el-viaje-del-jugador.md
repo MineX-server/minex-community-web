@@ -1,6 +1,6 @@
 # 3. El viaje del jugador
 
-> Parte de la [propuesta](README.md). Anterior: [2. Seguridad, en corto](02-seguridad.md) · Siguiente: [4. Qué publica MineX](04-que-publica-minex.md)
+> Parte de la [propuesta](README.md). Anterior: [2. Seguridad](02-seguridad.md) · Siguiente: [4. Qué publica MineX](04-que-publica-minex.md)
 
 ## En un dibujo
 
@@ -12,19 +12,20 @@ sequenceDiagram
     participant MX as MineX (wss://play.minex.gg)
     participant G as minex.gg
 
-    J->>W: Pulsa el enlace de su comunidad
-    W->>MX: El cliente se conecta (solo si la web está aprobada)
+    J->>W: Pulsa el enlace
+    W->>MX: El cliente se conecta
     MX-->>J: "Inicia sesión en minex.gg"
     J->>G: Inicia sesión en la web de MineX
-    G-->>MX: Billete de un solo uso
+    G-->>W: Billete de un solo uso (30 s)
+    W->>MX: El cliente entrega el billete
     MX-->>J: Entra en el mundo
 ```
 
 ## Paso a paso
 
-1. **El jugador pulsa el enlace de su comunidad.** El enlace ya lleva la dirección de MineX, por ejemplo `https://web-de-la-comunidad.example.invalid/?args=--server%20wss://play.minex.gg`.
-2. **El cliente se conecta a MineX.** El servidor solo acepta webs de la lista de aprobadas.
-3. **El jugador inicia sesión en minex.gg**, en la web de MineX y no dentro del juego. *(En preparación.)*
+1. **El jugador pulsa el enlace en la web de su comunidad.** El enlace ya lleva la dirección de MineX, por ejemplo `https://web-de-la-comunidad.example.invalid/?args=--server%20wss://play.minex.gg`.
+2. **El cliente se conecta a MineX.**
+3. **El jugador inicia sesión en minex.gg**, en la web de MineX y no dentro del juego. *(Pendiente.)*
 4. **Juega.** El servidor le envía el paquete de recursos de MineX si su cliente lo admite.
 
 Las siguientes veces solo pulsa el enlace.

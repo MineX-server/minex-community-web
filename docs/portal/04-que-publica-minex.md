@@ -1,6 +1,6 @@
 # 4. Qué publica MineX y guía para la IA
 
-> Parte de la [propuesta](README.md). Anterior: [3. El viaje del jugador](03-el-viaje-del-jugador.md)
+> Parte de la [propuesta](README.md). Anterior: [3. El viaje del jugador](03-el-viaje-del-jugador.md) · Siguiente: [5. Guía para comunidades](05-guia-comunidad.md)
 
 ## Qué hay en este repositorio
 
@@ -9,6 +9,7 @@
 | Esta propuesta (`docs/portal/`) | Publicada |
 | `tools/check_public.py`: rechaza archivos y datos del juego, aunque estén en la lista pública | Publicado |
 | `tools/check_site.py`: comprueba que una web sirve el cliente de MineX sin cambios | Publicado |
+| El cliente de MineX ya compilado, con sus hashes y sin archivos del juego | Pendiente: hace falta para que `check_site.py` tenga con qué comparar |
 | Guía para la IA de quien conecta su web (`.claude/skills/minex-connect/`) | Borrador abajo; se publica cuando la entrada web esté abierta |
 | Mejoras de interfaz de MineX para clientes web, sin archivos del juego | Previsto |
 
@@ -44,7 +45,7 @@ No explica cómo conseguir los archivos del juego: eso queda fuera de este repos
 - La cartera, la tienda y el inicio de sesión se usan solo en minex.gg.
 
 ## Pasos
-1. Pide a MineX que apruebe el dominio de la web, con una solicitud en este repositorio.
+1. Sigue la guía para comunidades de este repositorio (`docs/portal/05-guia-comunidad.md`).
 2. Haz que el enlace de la web lleve la dirección `wss://play.minex.gg`
    (en Horizon web: `?args=--server%20wss://play.minex.gg`).
 3. Prueba: al conectarte verás que MineX te pide iniciar sesión en minex.gg.

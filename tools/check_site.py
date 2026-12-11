@@ -20,6 +20,8 @@ from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 MAX_BYTES = 64 * 1024 * 1024
+# A generic browser user agent: a site that recognises the checker could serve it a clean copy.
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 LINE = re.compile(r"^([0-9a-fA-F]{64}) [ *]?(\S.*)$")
 
 
@@ -68,7 +70,7 @@ def base_url(url):
 
 
 def fetch_digest(opener, url, timeout):
-    request = Request(url, headers={"User-Agent": "minex-site-check/1", "Cache-Control": "no-cache"})
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Cache-Control": "no-cache"})
     with opener.open(request, timeout=timeout) as response:
         digest = hashlib.sha256()
         size = 0

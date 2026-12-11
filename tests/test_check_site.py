@@ -61,6 +61,30 @@ class CheckSiteTests(unittest.TestCase):
             self.assertEqual(main([self.url, str(manifest), "--timeout", "3"]), 1)
         self.assertIn("ALERT: index.html: changed", output.getvalue())
 
+    def test_checker_does_not_announce_itself(self):
+        seen = []
+
+        class Recording(QuietHandler):
+            def do_GET(self):
+                seen.append(self.headers.get("User-Agent", ""))
+                super().do_GET()
+
+        self.server.RequestHandlerClass = functools.partial(Recording, directory=str(self.site))
+        self.assertEqual(check_site(self.url, self.manifest, timeout=3), [])
+        self.assertTrue(seen and all(agent.startswith("Mozilla/5.0") for agent in seen))
+
+    def test_redirect_is_not_followed(self):
+        class Redirecting(QuietHandler):
+            def do_GET(self):
+                self.send_response(302)
+                self.send_header("Location", "https://elsewhere.example.invalid/index.html")
+                self.end_headers()
+
+        self.server.RequestHandlerClass = Redirecting
+        problems = check_site(self.url, self.manifest, timeout=3)
+        self.assertEqual({name for name, _ in problems}, set(self.files))
+        self.assertTrue(all(problem == "HTTP 302" for _, problem in problems))
+
     def test_manifest_cannot_leave_the_site(self):
         digest = "0" * 64
         for name in ("../secret", "/etc/passwd", "a\\b"):

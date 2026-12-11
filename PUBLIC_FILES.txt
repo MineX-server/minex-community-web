@@ -40,5 +40,6 @@ docs/portal/01-la-idea.md
 docs/portal/02-seguridad.md
 docs/portal/03-el-viaje-del-jugador.md
 docs/portal/04-que-publica-minex.md
+docs/portal/05-guia-comunidad.md
 tests/test_check_site.py
 tools/check_site.py

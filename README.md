@@ -60,7 +60,7 @@ For an SSH tunnel to a VPS, follow the [VPS test plan](docs/vps-test-plan.md). T
 
 The [roadmap](docs/roadmap.md) lists the work and tests needed before we can say “install it and play.” [@MineX-server](https://github.com/MineX-server) is the first recorded interested operator. You can [add your community to the interest list](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml); a request does not activate a server by itself. See the [pilot process](docs/pilot.md).
 
-We are also studying another way in: an approved community hosts a web client that connects straight to MineX's server. It is only a proposal and you cannot play this way yet: [web client proposal, in Spanish](docs/portal/README.md).
+We are also studying another way in: a community or a third party hosts the web client, and that client connects straight to MineX's server. It is only a proposal and you cannot play this way yet: [web client proposal, in Spanish](docs/portal/README.md).
 
 ## Why open source and Solana?
 

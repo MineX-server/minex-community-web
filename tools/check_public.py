@@ -14,7 +14,7 @@ PATTERNS = {
     "live approval link": re.compile(r"https://[^\s]+/(?:sign|consent|withdraw)/[0-9a-f-]{36}\?t=", re.I),
     "production installation identifier": re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I),
     "game file download address": re.compile(
-        r"(?:piston-(?:meta|data)\.mojang\.com|launcher(?:meta)?\.mojang\.com|resources\.download\.minecraft\.net)", re.I
+        r"(?:piston-(?:meta|data)\.mojang\.com|launcher(?:meta)?\.mojang\.com|(?:resources\.download|libraries)\.minecraft\.net)", re.I
     ),
 }
 

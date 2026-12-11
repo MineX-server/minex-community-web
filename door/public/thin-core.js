@@ -46,7 +46,7 @@ export function statusRequest(host, port, protocol = 777) {
 /** The status answer's JSON from the bytes received so far, or null while incomplete. */
 export function readStatus(bytes) {
   let at = 0;
-  const rv = () => { let n = 0, s = 0, b; do { if (at >= bytes.length) throw new RangeError("short"); b = bytes[at++]; n |= (b & 0x7f) << s; s += 7; } while (b & 0x80); return n >>> 0; };
+  const rv = () => { let n = 0, s = 0, b; do { if (at >= bytes.length) throw new RangeError("short"); if (s > 28) throw new RangeError("varint too long"); b = bytes[at++]; n |= (b & 0x7f) << s; s += 7; } while (b & 0x80); return n >>> 0; };
   try {
     const len = rv(), start = at;
     if (bytes.length < start + len) return null;

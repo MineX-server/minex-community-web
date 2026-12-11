@@ -60,7 +60,7 @@ Si usas una VPS mediante SSH, sigue el [plan de pruebas en VPS](docs/vps-test-pl
 
 La [hoja de ruta](docs/roadmap.md) muestra qué debemos construir y probar antes de poder decir «instálalo y juega». [@MineX-server](https://github.com/MineX-server) es el primer operador interesado registrado. Puedes [añadir tu comunidad a la lista](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml); una solicitud no activa por sí sola un servidor. Consulta el [proceso del piloto](docs/pilot.md).
 
-También estudiamos otra forma de entrar: que una comunidad aprobada aloje un cliente web que se conecte directamente al servidor de MineX. Es solo una propuesta y todavía no se puede jugar así: [propuesta de clientes web](docs/portal/README.md).
+También estudiamos otra forma de entrar: que una comunidad o un tercero aloje el cliente web y que ese cliente se conecte directamente al servidor de MineX. Es solo una propuesta y todavía no se puede jugar así: [propuesta de clientes web](docs/portal/README.md).
 
 ## ¿Por qué código abierto y Solana?
 
