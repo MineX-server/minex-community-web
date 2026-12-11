@@ -20,7 +20,7 @@ It does not connect to MineX, GitHub, a wallet provider, or a blockchain.
 
 ## Public-content checks
 
-The checker requires an explicit file inventory, rejects unexpected files and symlinks, checks local Markdown links, and flags common credential formats or private operational paths.
+The checker requires an explicit file inventory, rejects unexpected files and symlinks, refuses game files, prepared game data and archives even when listed, flags game file download addresses, checks local Markdown links, and flags common credential formats or private operational paths.
 It excludes only Git metadata and conventional Python cache files/directories from the inventory.
 A newly added public file must be reviewed and added to `PUBLIC_FILES.txt`.
 

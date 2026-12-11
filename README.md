@@ -60,6 +60,8 @@ For an SSH tunnel to a VPS, follow the [VPS test plan](docs/vps-test-plan.md). T
 
 The [roadmap](docs/roadmap.md) lists the work and tests needed before we can say “install it and play.” [@MineX-server](https://github.com/MineX-server) is the first recorded interested operator. You can [add your community to the interest list](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml); a request does not activate a server by itself. See the [pilot process](docs/pilot.md).
 
+We are also studying another way in: an approved community hosts a web client that connects straight to MineX's server. It is only a proposal and you cannot play this way yet: [web client proposal, in Spanish](docs/portal/README.md).
+
 ## Why open source and Solana?
 
 The goal is to make the **website hosting layer** reusable, so communities in different places can help people reach the same MineX game and its Solana-connected economy. The player's wallet remains tied to their MineX account, not to whichever community website they visit. This repository does not publish a wallet implementation, private API, or financial approval system. This is not a token or play-to-earn proposal.
