@@ -13,7 +13,29 @@ PATTERNS = {
     "credential-bearing URL": re.compile(r"https?://[^\s/@:]+:[^\s/@]+@"),
     "live approval link": re.compile(r"https://[^\s]+/(?:sign|consent|withdraw)/[0-9a-f-]{36}\?t=", re.I),
     "production installation identifier": re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I),
+    "game file download address": re.compile(
+        r"(?:piston-(?:meta|data)\.mojang\.com|launcher(?:meta)?\.mojang\.com|(?:resources\.download|libraries)\.minecraft\.net)", re.I
+    ),
 }
+
+# This package never carries game files, prepared game data, or archives of them.
+# These names are refused even when someone lists them in PUBLIC_FILES.txt.
+GAME_FILE_SUFFIXES = (".jar", ".nbt", ".mca", ".mcr", ".ogg", ".tar.gz", ".tgz", ".zip")
+GAME_FILE_NAMES = {"gameplay-facts.json", "pack.mcmeta", "version_manifest.json", "version_manifest_v2.json"}
+GAME_FILE_DIRS = ({"assets", "minecraft"}, {"data", "minecraft"}, {".minecraft"}, {"horizon-client"})
+
+
+def game_file_reason(relative):
+    path = PurePosixPath(relative)
+    name = path.name.lower()
+    parts = {part.lower() for part in path.parts[:-1]}
+    if name.endswith(GAME_FILE_SUFFIXES):
+        return "game file or archive not allowed"
+    if name in GAME_FILE_NAMES:
+        return "game data file not allowed"
+    if any(group <= parts for group in GAME_FILE_DIRS):
+        return "game asset folder not allowed"
+    return None
 
 
 def inventory(root):
@@ -51,6 +73,9 @@ def check(root=ROOT):
                 continue
             if name.endswith(".pyc"):
                 continue
+            reason = game_file_reason(relative)
+            if reason:
+                errors.append(f"{relative}: {reason}")
             actual.add(relative)
     for name in sorted(actual - expected):
         errors.append(f"{name}: unexpected file")

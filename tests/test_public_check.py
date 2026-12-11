@@ -45,6 +45,37 @@ class PublicCheckTests(unittest.TestCase):
         target.symlink_to(ROOT / "README.md")
         self.assertTrue(any("symlink not allowed" in e for e in check(self.root)))
 
+    def test_game_files_fail_even_when_listed(self):
+        names = [
+            "client/26.3.jar",
+            "fs/boot.tar.gz",
+            "fs/gameplay-facts.json",
+            "fs/occlusion.nbt",
+            "site/assets/minecraft/textures/block/stone.png",
+        ]
+        with (self.root / "PUBLIC_FILES.txt").open("a") as file:
+            for name in names:
+                target = self.root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("synthetic placeholder")
+                file.write(name + "\n")
+        errors = check(self.root)
+        for name in names:
+            self.assertTrue(any(e.startswith(name + ": game") for e in errors), name)
+
+    def test_own_assets_folder_is_not_mistaken_for_game_files(self):
+        target = self.root / "preview" / "assets" / "minex" / "logo.svg"
+        target.parent.mkdir(parents=True)
+        target.write_text("<svg></svg>")
+        with (self.root / "PUBLIC_FILES.txt").open("a") as file:
+            file.write("preview/assets/minex/logo.svg\n")
+        self.assertEqual(check(self.root), [])
+
+    def test_game_download_address_is_flagged(self):
+        host = "piston-" + "meta.mojang" + ".com"
+        (self.root / "README.md").write_text("https://" + host + "/mc/game/")
+        self.assertTrue(any("game file download address" in e for e in check(self.root)))
+
     def test_manifest_cannot_escape_package(self):
         with (self.root / "PUBLIC_FILES.txt").open("a") as file:
             file.write("../outside.txt\n")

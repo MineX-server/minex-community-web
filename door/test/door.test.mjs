@@ -125,4 +125,5 @@ test('thin pilot: the callback needs this tab\'s state, MineX as issuer and a co
   const good = new Uint8Array([json.length + 2, 0, json.length, ...json]);
   assert.deepEqual(readStatus(good), { players: { online: 3 } });
   assert.equal(readStatus(good.subarray(0, 5)), null, 'incomplete');
+  assert.equal(readStatus(new Uint8Array([0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01, 0])), null, 'a varint longer than 5 bytes');
 });

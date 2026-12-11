@@ -20,6 +20,7 @@ Items marked as available are present in this repository; connected features nee
 - A fresh external VPS installation from [install.md](install.md) alone.
 - The first manually approved door, with a small agreed test group (stage 5).
 - The thin game door (the game inside a community page): only if the engine can load its files from MineX and the licences allow it; until then a protocol pilot.
+- A proposal where a community or a third party hosts the web client and it connects straight to MineX's server ([web client proposal](portal/README.md), in Spanish). Before it opens: sign-in on MineX's website instead of a code typed in the game, confirmation on MineX's website of anything that moves value, and the same refusals that door sessions already have.
 
 ## First implementation priorities
 
