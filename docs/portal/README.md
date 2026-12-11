@@ -19,6 +19,8 @@ Por ahora, mientras arrancamos, MineX revisa cada web antes de conectarla.
 3. [El viaje del jugador](03-el-viaje-del-jugador.md)
 4. [Qué publica MineX y guía para la IA](04-que-publica-minex.md)
 5. [Guía para comunidades](05-guia-comunidad.md)
+6. [Lo que ya se inventó: investigación](06-lo-que-ya-se-invento.md)
+7. [Preguntas frecuentes](07-preguntas-frecuentes.md)
 
 ## Antes de abrirlo
 

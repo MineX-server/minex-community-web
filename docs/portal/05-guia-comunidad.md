@@ -1,6 +1,6 @@
 # 5. Guía para comunidades
 
-> Parte de la [propuesta](README.md). Todavía no se puede hacer: la entrada web de MineX no está abierta.
+> Parte de la [propuesta](README.md). Todavía no se puede hacer: la entrada web de MineX no está abierta. Anterior: [4. Qué publica MineX](04-que-publica-minex.md) · Siguiente: [6. Lo que ya se inventó](06-lo-que-ya-se-invento.md)
 
 Cinco pasos, de la solicitud a la web en marcha.
 
