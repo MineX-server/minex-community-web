@@ -60,13 +60,31 @@ Si usas una VPS mediante SSH, sigue el [plan de pruebas en VPS](docs/vps-test-pl
 
 La [hoja de ruta](docs/roadmap.md) muestra qué debemos construir y probar antes de poder decir «instálalo y juega». [@MineX-server](https://github.com/MineX-server) es el primer operador interesado registrado. Puedes [añadir tu comunidad a la lista](https://github.com/MineX-server/minex-community-web/issues/new?template=pilot-request.yml); una solicitud no activa por sí sola un servidor. Consulta el [proceso del piloto](docs/pilot.md).
 
-También estudiamos otra forma de entrar: que una comunidad o un tercero aloje el cliente web y que ese cliente se conecte directamente al servidor de MineX. Es solo una propuesta y todavía no se puede jugar así: [propuesta de clientes web](docs/portal/README.md).
+## Dos formas de entrar
+
+| Forma de entrar | Quién sirve la página del juego | Estado |
+| --- | --- | --- |
+| **Puerta** (`door/`) | MineX | Construida y probada; apagada hasta que MineX apruebe una puerta. [Guía de instalación](docs/install.md) |
+| **Cliente web** | Una comunidad o un tercero, conectado a `wss://play.minex.gg` | Propuesta; todavía no se puede jugar así. [Propuesta](docs/portal/README.md) · [plan por fases](docs/portal/08-plan-por-fases.md) |
 
 ## ¿Por qué código abierto y Solana?
 
 Queremos que la **capa de alojamiento web** sea reutilizable para que comunidades de distintos lugares ayuden a entrar en el mismo MineX y su economía conectada con Solana. La wallet del jugador sigue vinculada a su cuenta MineX, no a la web comunitaria que visita. Este repositorio no publica una wallet, una API privada ni un sistema de aprobación financiera. No es una propuesta de token ni de play-to-earn.
 
 Las webs pueden repartirse entre VPS independientes. Los mundos y las cuentas siguen bajo MineX: hablamos de **alojamiento web distribuido**, no de un juego totalmente descentralizado. El [resumen del proyecto](docs/project-brief.md) separa lo que ya es público de los próximos hitos.
+
+## Mapa del repositorio
+
+| Carpeta o archivo | Qué es |
+| --- | --- |
+| [`docs/`](docs/README.md) | Todos los documentos, con un índice |
+| [`docs/portal/`](docs/portal/README.md) | Propuesta de clientes web |
+| `door/` | Paquete de puerta: servidor de la portada y sus pruebas |
+| `tools/` | `check_public.py` (deja fuera archivos del juego y secretos), `check_site.py` (comprueba una web en vivo), vista previa y empaquetado |
+| `tests/` | Pruebas que se ejecutan en cada subida |
+| `.claude/skills/` | Guías para el Claude de un operador: `minex-door` y `minex-connect` |
+| `.github/ISSUE_TEMPLATE/` | Formularios de interés y de solicitud de cliente web |
+| [`SECURITY.md`](SECURITY.md) · [`TRADEMARKS.md`](TRADEMARKS.md) | Avisos de seguridad · uso de nombres y logotipos |
 
 ## Participa y consulta los detalles
 
