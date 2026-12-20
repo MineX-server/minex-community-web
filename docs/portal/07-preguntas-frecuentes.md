@@ -1,6 +1,6 @@
 # 7. Preguntas frecuentes
 
-> Parte de la [propuesta](README.md). Anterior: [6. Lo que ya se inventó](06-lo-que-ya-se-invento.md)
+> Parte de la [propuesta](README.md). Anterior: [6. Lo que ya se inventó](06-lo-que-ya-se-invento.md) · Siguiente: [8. Plan por fases](08-plan-por-fases.md)
 
 Respuestas para jugadores y comunidades. Decimos lo que MineX hace y lo que no puede hacer. Lo marcado como *(en preparación)* todavía no funciona.
 

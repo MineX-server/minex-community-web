@@ -6,7 +6,7 @@ Cinco pasos, de la solicitud a la web en marcha.
 
 | Paso | Quién | Qué |
 | --- | --- | --- |
-| 1. Solicitud | Comunidad | Abre una solicitud en este repositorio con su dominio y el repositorio público de su web |
+| 1. Solicitud | Comunidad | Abre una [solicitud de cliente web](https://github.com/MineX-server/minex-community-web/issues/new?template=web-client-request.yml) con su dominio y el repositorio público de su web |
 | 2. Revisión | MineX | Mira ese repositorio y el dominio |
 | 3. Montaje | Comunidad | Monta el cliente web siguiendo las instrucciones de su propio proyecto y pone el enlace a `wss://play.minex.gg` |
 | 4. Comprobación | MineX | Pasa `tools/check_site.py` sobre la web: debe decir `unchanged` |

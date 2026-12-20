@@ -21,6 +21,7 @@ Por ahora, mientras arrancamos, MineX revisa cada web antes de conectarla.
 5. [Guía para comunidades](05-guia-comunidad.md)
 6. [Lo que ya se inventó: investigación](06-lo-que-ya-se-invento.md)
 7. [Preguntas frecuentes](07-preguntas-frecuentes.md)
+8. [Plan por fases](08-plan-por-fases.md)
 
 ## Antes de abrirlo
 
