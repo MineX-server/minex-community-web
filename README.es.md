@@ -72,4 +72,4 @@ Las webs pueden repartirse entre VPS independientes. Los mundos y las cuentas si
 
 Empieza por [CONTRIBUTING.md](CONTRIBUTING.md). Consulta la [arquitectura](docs/architecture.md), las [pruebas](docs/testing.md) y la [notificación de problemas de seguridad](SECURITY.md). Nunca publiques contraseñas, OTP, claves SSH ni datos de recuperación de wallets en una incidencia.
 
-Los archivos originales de este repositorio usan la [licencia MIT](LICENSE). La licencia no concede derechos sobre la marca MineX, servicios privados ni código o recursos de juego de terceros. Este repositorio no contiene archivos del juego y una puerta nunca los copia: el juego lo sirve solo MineX.
+Los archivos originales de este repositorio usan la [licencia MIT](LICENSE). La licencia no concede derechos sobre la marca MineX, servicios privados ni código o recursos de juego de terceros; ver [TRADEMARKS.md](TRADEMARKS.md). Este repositorio no contiene archivos del juego y una puerta nunca los copia: el juego lo sirve solo MineX.

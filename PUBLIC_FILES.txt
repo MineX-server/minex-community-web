@@ -1,7 +1,9 @@
+.claude/skills/minex-connect/SKILL.md
 .claude/skills/minex-door/SKILL.md
 .github/ISSUE_TEMPLATE/config.yml
 .github/ISSUE_TEMPLATE/feature-request.yml
 .github/ISSUE_TEMPLATE/pilot-request.yml
+.github/ISSUE_TEMPLATE/web-client-request.yml
 .github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/checks.yml
 .gitignore
@@ -11,6 +13,7 @@ PUBLIC_FILES.txt
 README.es.md
 README.md
 SECURITY.md
+TRADEMARKS.md
 docs/architecture.md
 docs/door-protocol.md
 docs/install.md
@@ -41,5 +44,8 @@ docs/portal/02-seguridad.md
 docs/portal/03-el-viaje-del-jugador.md
 docs/portal/04-que-publica-minex.md
 docs/portal/05-guia-comunidad.md
+docs/portal/06-lo-que-ya-se-invento.md
+docs/portal/07-preguntas-frecuentes.md
+docs/portal/08-plan-por-fases.md
 tests/test_check_site.py
 tools/check_site.py

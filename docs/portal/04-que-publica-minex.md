@@ -10,7 +10,7 @@
 | `tools/check_public.py`: rechaza archivos y datos del juego, aunque estén en la lista pública | Publicado |
 | `tools/check_site.py`: comprueba que una web sirve el cliente de MineX sin cambios | Publicado |
 | El cliente de MineX ya compilado, con sus hashes y sin archivos del juego | Pendiente: hace falta para que `check_site.py` tenga con qué comparar |
-| Guía para la IA de quien conecta su web (`.claude/skills/minex-connect/`) | Borrador abajo; se publica cuando la entrada web esté abierta |
+| Guía para la IA de quien conecta su web (`.claude/skills/minex-connect/`) | Publicada como propuesta: avisa de que la entrada web todavía no está abierta |
 | Mejoras de interfaz de MineX para clientes web, sin archivos del juego | Previsto |
 
 ## Lo que nunca entra
@@ -24,7 +24,9 @@
 | Contenido con licencia solo para MineX | Se queda fuera de este repositorio |
 | Claves y tokens | `check_public.py` |
 
-## Borrador de la guía para la IA
+## Resumen de la guía para la IA
+
+La versión completa está en [`.claude/skills/minex-connect/SKILL.md`](../../.claude/skills/minex-connect/SKILL.md).
 
 ```markdown
 ---

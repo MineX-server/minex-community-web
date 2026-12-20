@@ -1,0 +1,43 @@
+name: Web client request / Solicitud de cliente web
+description: Ask MineX to review a website that would host a web client connected to MineX (proposal, not open yet).
+title: "[Web client] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Not open yet.** MineX's web entrance for clients hosted by communities is a proposal. A request puts you on the list and starts a review; it does not connect your site. See `docs/portal/05-guia-comunidad.md`.
+        **Todavía no está abierto.** Esto te apunta a la lista y empieza la revisión; no conecta tu web.
+
+        Do not include passwords, private keys, VPS access, private contact details, or player data. / No incluyas contraseñas, claves, acceso al VPS ni datos de jugadores.
+  - type: input
+    id: community
+    attributes:
+      label: Public community name / Nombre público de la comunidad
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Domain that would host the web client / Dominio que alojaría el cliente web
+      description: Must use HTTPS. / Tiene que usar HTTPS.
+    validations:
+      required: true
+  - type: input
+    id: public_repo
+    attributes:
+      label: Public repository with your site's configuration / Repositorio público con la configuración de tu web
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Region and languages (optional) / Región e idiomas (opcional)
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules / Reglas
+      options:
+        - label: I will serve the client unchanged. / Serviré el cliente sin cambios.
+          required: true
+        - label: My site will never ask players for an email, code, password, wallet, or payment. / Mi web nunca pedirá email, códigos, contraseñas, cartera ni pagos.
+          required: true

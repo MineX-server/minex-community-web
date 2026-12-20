@@ -72,4 +72,4 @@ Hosting can be spread across independent VPS providers. The worlds and account a
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). See [architecture](docs/architecture.md), [testing](docs/testing.md), and [security reporting](SECURITY.md) for details. Never post passwords, OTPs, SSH keys, or wallet recovery information in an issue.
 
-The original files in this repository use the [MIT License](LICENSE). The license does not grant rights to MineX branding, private services, or third-party game code and assets. This repository contains no game files, and a door never copies them: the game is served by MineX only.
+The original files in this repository use the [MIT License](LICENSE). The license does not grant rights to MineX branding, private services, or third-party game code and assets; see [TRADEMARKS.md](TRADEMARKS.md). This repository contains no game files, and a door never copies them: the game is served by MineX only.
