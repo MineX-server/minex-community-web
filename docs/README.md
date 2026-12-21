@@ -12,6 +12,7 @@
 - [Door protocol](door-protocol.md)
 - [Install guide](install.md)
 - [Manual pilot](pilot.md)
+- [Official fallback domains](official-domains.md)
 - [Testing](testing.md) · [VPS test plan](vps-test-plan.md)
 - [Maintainer setup](maintainer-setup.md)
 

@@ -6,8 +6,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkConfig, verifyKeyList, verifyStatus, heartbeatHeaders, pageHeaders, landingPage, playUrl, rawPublic, keyId, CONTEXT, originOk } from '../lib.mjs';
-import { createDoorServer, heartbeat, keygen, loadConfig } from '../door.mjs';
+import { checkConfig, candidateOrigins, verifyKeyList, verifyStatus, heartbeatHeaders, pageHeaders, landingPage, playUrl, rawPublic, keyId, CONTEXT, originOk } from '../lib.mjs';
+import { createDoorServer, heartbeat, keygen, loadConfig, readLearned, writeLearned } from '../door.mjs';
 import { checkCallback, authorizeUrl, socketUrl, statusRequest, readStatus, challengeFor } from '../public/thin-core.js';
 
 // A stand-in MineX for the tests: its own root, service key and status answers (made here, never real keys).
@@ -92,7 +92,7 @@ test('pages: strict headers everywhere; Play only when MineX says active; pendin
     html = await (await at('/')).text();
     assert.ok(html.includes(`href="${playUrl(c)}"`)); assert.equal(playUrl(c), 'https://map.minex.gg/horizon/door/enter?door=test-door');
     status = 'suspended'; assert.match(await (await at('/')).text(), /Closed by MineX/);
-    assert.deepEqual(await (await at('/health')).json(), { ok: true, door: 'test-door', status: 'suspended', checkedAt: null });
+    assert.deepEqual(await (await at('/health')).json(), { ok: true, door: 'test-door', status: 'suspended', minex: null, checkedAt: null });
     assert.equal((await at('/', { method: 'POST' })).status, 405);
     assert.equal((await at('/../door.config.json')).status, 404);
     assert.equal((await at('/door-key.pem')).status, 404);
@@ -126,4 +126,54 @@ test('thin pilot: the callback needs this tab\'s state, MineX as issuer and a co
   assert.deepEqual(readStatus(good), { players: { online: 3 } });
   assert.equal(readStatus(good.subarray(0, 5)), null, 'incomplete');
   assert.equal(readStatus(new Uint8Array([0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x01, 0])), null, 'a varint longer than 5 bytes');
+});
+
+test('fallback origins: when one MineX domain is down or taken over, the door uses the next official one; only MineX\'s root key can add one', async () => {
+  const doorKey = crypto.generateKeyPairSync('ed25519');
+  const listWith = (key, origins) => seal(key, CONTEXT.keys, { v: 1, issued: 1, expires: Math.floor(Date.now() / 1000) + 3600, origins, keys: [{ use: 'service', x: rawPublic(service), kid: keyId(rawPublic(service)) }] });
+  // config: bad fallbacks are refused, good ones kept in order after the main origin
+  assert.equal(checkConfig({ ...base, minexOrigins: ['http://minex-backup.example.invalid'] }).ok, false, 'https only');
+  assert.equal(checkConfig({ ...base, minexOrigins: 'https://minex-backup.example.invalid' }).ok, false, 'a list');
+  assert.equal(checkConfig({ ...base, minexOrigins: Array.from({ length: 6 }, (_, i) => `https://b${i}.example.invalid`) }).ok, false, 'at most five');
+  const c = checkConfig({ ...base, minexOrigins: ['https://minex-backup.example.invalid'] }).config;
+  assert.deepEqual(candidateOrigins(c, ['https://learned.example.invalid', 'javascript:alert(1)', 'https://map.minex.gg']),
+    ['https://map.minex.gg', 'https://minex-backup.example.invalid', 'https://learned.example.invalid']);
+  // the signed list carries origins; unsigned or non-https entries are dropped
+  assert.deepEqual(verifyKeyList(rawPublic(root), listWith(root, ['https://learned.example.invalid', 'http://plain.example.invalid', 'https://a.example.invalid/path'])).origins, ['https://learned.example.invalid']);
+  assert.deepEqual(verifyKeyList(rawPublic(root), keyList()).origins, [], 'older lists without origins still work');
+
+  // map.minex.gg taken over: it answers, but with a key list it cannot sign; the backup answers properly
+  const fake = (byOrigin) => async (url, opts = {}) => {
+    const o = new URL(url).origin, b = byOrigin[o];
+    if (!b) throw new Error('unreachable');
+    if (url.endsWith('/keys')) return new Response(JSON.stringify(b.list), { status: 200 });
+    return new Response(JSON.stringify(seal(service, CONTEXT.status, { door: 'test-door', status: b.status, echo: Number(opts.headers['x-minex-door-time']) })), { status: 200 });
+  };
+  const stranger = crypto.generateKeyPairSync('ed25519').privateKey;
+  let h = await heartbeat(c, { key: doorKey.privateKey, fetchImpl: fake({
+    'https://map.minex.gg': { list: listWith(stranger, ['https://evil.example.invalid']), status: 'active' },
+    'https://minex-backup.example.invalid': { list: listWith(root, ['https://minex-backup.example.invalid', 'https://third.example.invalid']), status: 'active' } }) });
+  assert.equal(h.status, 'active');
+  assert.equal(h.origin, 'https://minex-backup.example.invalid');
+  assert.deepEqual(h.origins, ['https://minex-backup.example.invalid', 'https://third.example.invalid'], 'what MineX signed, never the stranger\'s list');
+  // both configured origins gone: a learned one still works
+  h = await heartbeat(c, { key: doorKey.privateKey, learned: ['https://third.example.invalid'], fetchImpl: fake({ 'https://third.example.invalid': { list: listWith(root, []), status: 'active' } }) });
+  assert.equal(h.origin, 'https://third.example.invalid');
+  // nothing reachable: unknown, and the Play button stays off
+  h = await heartbeat(c, { key: doorKey.privateKey, fetchImpl: fake({}) });
+  assert.equal(h.status, 'unknown');
+  assert.equal(h.origin, undefined);
+  // the page sends players to the origin that answered
+  const page = landingPage(c, 'active', 'https://minex-backup.example.invalid');
+  assert.ok(page.includes('href="https://minex-backup.example.invalid/horizon/door/enter?door=test-door"'));
+  assert.ok(!page.includes('https://map.minex.gg/horizon/door/enter'));
+  assert.ok(landingPage(c, 'active', 'javascript:alert(1)').includes('https://map.minex.gg/horizon/door/enter'), 'a bad origin falls back to the main one');
+  // learned origins survive a restart, beside the door's key
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'door-learned-'));
+  try {
+    const cc = { ...c, keyPath: path.join(dir, 'door-key.pem') };
+    assert.deepEqual(readLearned(cc), []);
+    writeLearned(cc, ['https://third.example.invalid']);
+    assert.deepEqual(readLearned(cc), ['https://third.example.invalid']);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

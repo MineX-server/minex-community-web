@@ -29,6 +29,8 @@ Si una web cierra o deja de estar disponible en una región, un jugador debería
 
 Así dependemos menos de una única web y las comunidades pueden ayudar de verdad a mantener MineX accesible. Esto no hace que el juego compartido sea independiente de los servidores de MineX. La idea es dar más resistencia a la puerta de entrada mientras todos siguen jugando juntos.
 
+**Hoy todas las puertas siguen pasando por el dominio de MineX** para iniciar sesión y jugar. Una puerta sigue funcionando si cae la web de otra comunidad, no si cae el dominio de MineX. Las puertas ya pueden pasar a otros dominios oficiales de MineX firmados con su clave; el lado de MineX es el siguiente paso. Ver [dominios oficiales de reserva](docs/official-domains.md) (en inglés).
+
 ## Prueba lo que ya existe
 
 Necesitas Git y Python 3.10 o posterior. Esto inicia una **página de prueba**, no el juego:
