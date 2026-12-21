@@ -80,6 +80,10 @@ A door pins only MineX's **root public key** (`rootKey` in `door.config.json`). 
 `/horizon/door/keys`, checks it against the root key and its expiry, and checks heartbeat answers against a service key
 from that list. MineX can rotate its signing keys without any change on a door.
 
+The key list may also carry `origins`: MineX's official origins, signed by the root key. A door tries its configured
+`minexOrigin`, then `minexOrigins`, then these, and uses the first that answers with valid signatures for its heartbeat
+and its Play link. A domain someone else takes over cannot pass that check. See [official fallback domains](official-domains.md).
+
 ## Heartbeat
 
 `GET /horizon/door/status` with headers `x-minex-door` (door id), `x-minex-door-time` (Unix seconds, within two minutes)

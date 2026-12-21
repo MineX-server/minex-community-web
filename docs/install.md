@@ -34,6 +34,7 @@ Edit `door/door.config.json`:
 | `doorId` | the id MineX gave you |
 | `name`, `tagline`, `about`, `lang` | your community's words (plain text; `lang` is `en` or `es` for the built-in texts) |
 | `minexOrigin` | `https://map.minex.gg` |
+| `minexOrigins` | optional: MineX's other official origins, tried if the first is down ([fallback domains](official-domains.md)); a door also learns them from MineX's signed key list |
 | `ownOrigin` | your door's public address, e.g. `https://door.example.invalid` (no path, no trailing slash) |
 | `rootKey` | MineX's root public key (43 characters) |
 | `port`, `host` | where the door listens behind the proxy, e.g. `8790` on `127.0.0.1` |

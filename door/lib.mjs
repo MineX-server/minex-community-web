@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
 export const CONTEXT = { keys: 'minexdoor-keys1\n', status: 'minexdoor-status1\n', request: 'minexdoor-req1\n' };
 export const ID_RE = /^[a-z0-9][a-z0-9-]{2,31}$/;
 const B64_32 = /^[A-Za-z0-9_-]{43}$/;
+/** At most this many official MineX origins are kept: from the config and from MineX's signed key list. */
+export const MAX_ORIGINS = 5;
 
 /** An exact origin (scheme://host[:port]): https, or http on this machine for a local test. */
 export function originOk(o, { allowHttpLoopback = false } = {}) {
@@ -23,6 +25,8 @@ export function checkConfig(c, { allowHttpLoopback = false } = {}) {
   if (!ID_RE.test(String(c.doorId))) errors.push('doorId: the id MineX gave this door ([a-z0-9-], 3 to 32 characters)');
   if (typeof c.name !== 'string' || !c.name.trim() || c.name.length > 60) errors.push('name: your community\'s name, 1 to 60 characters');
   if (!originOk(c.minexOrigin, { allowHttpLoopback })) errors.push('minexOrigin: MineX\'s origin, normally https://map.minex.gg');
+  if (c.minexOrigins !== undefined && (!Array.isArray(c.minexOrigins) || c.minexOrigins.length > MAX_ORIGINS || !c.minexOrigins.every((o) => originOk(o, { allowHttpLoopback }))))
+    errors.push(`minexOrigins: optional list of MineX's other official origins (fallbacks), at most ${MAX_ORIGINS}, each like https://map.minex.gg`);
   if (!originOk(c.ownOrigin, { allowHttpLoopback })) errors.push('ownOrigin: this door\'s public origin, e.g. https://door.example.invalid (no path, no trailing slash)');
   if (!B64_32.test(String(c.rootKey))) errors.push('rootKey: MineX\'s root public key (43 characters), from MineX\'s door documentation; it is public');
   if (!Number.isInteger(c.port) || c.port < 1 || c.port > 65535) errors.push('port: the local port this server listens on, e.g. 8790');
@@ -30,7 +34,7 @@ export function checkConfig(c, { allowHttpLoopback = false } = {}) {
   if (c.lang !== undefined && !/^[a-z]{2}(-[A-Z]{2})?$/.test(c.lang)) errors.push('lang: a language code such as en or es');
   if (c.thinPilot !== undefined && typeof c.thinPilot !== 'boolean') errors.push('thinPilot: true or false (a test page, not for players)');
   if (errors.length) return { ok: false, errors };
-  return { ok: true, config: { host: '127.0.0.1', lang: 'en', tagline: '', about: '', thinPilot: false, keyFile: 'door-key.pem', heartbeatMinutes: 5, ...c } };
+  return { ok: true, config: { host: '127.0.0.1', lang: 'en', tagline: '', about: '', thinPilot: false, keyFile: 'door-key.pem', heartbeatMinutes: 5, minexOrigins: [], ...c } };
 }
 
 // ---------- keys and signatures ----------
@@ -56,7 +60,14 @@ export function verifyKeyList(rootRaw, env, nowS = Date.now() / 1000) {
   let root; try { root = publicKeyFromRaw(rootRaw); } catch { return null; }
   const l = openEnvelope(root, CONTEXT.keys, env);
   if (!l || l.v !== 1 || !(l.expires > nowS) || !Array.isArray(l.keys)) return null;
-  return { ...l, keys: l.keys.filter((k) => k && B64_32.test(String(k.x)) && k.kid === keyId(k.x)) };
+  // origins: MineX's official origins, signed by the root key, so a door learns a new official domain without a config
+  // change, and nobody who takes over a domain can add one. Only exact https origins are kept.
+  const origins = Array.isArray(l.origins) ? [...new Set(l.origins.filter((o) => originOk(o)))].slice(0, MAX_ORIGINS) : [];
+  return { ...l, origins, keys: l.keys.filter((k) => k && B64_32.test(String(k.x)) && k.kid === keyId(k.x)) };
+}
+/** The official origins a door tries, in order: the config's main one, its fallbacks, then those learned from MineX. */
+export function candidateOrigins(c, learned = []) {
+  return [...new Set([c.minexOrigin, ...(c.minexOrigins || []), ...learned.filter((o) => originOk(o))])].slice(0, 1 + 2 * MAX_ORIGINS);
 }
 /** MineX's answer to this door's heartbeat, checked against a service key of the verified list. */
 export function verifyStatus(keyList, env, { doorId, sentAt }) {
@@ -99,17 +110,19 @@ const WORDS = {
     official: 'la web oficial de MineX', foot: 'Una puerta comunitaria a MineX. No es un producto oficial de Minecraft, ni está aprobado por Mojang o Microsoft ni asociado a ellos.' },
 };
 /** The play link: MineX's official door entrance for this door (MineX checks everything there). */
-export const playUrl = (c) => `${c.minexOrigin}/horizon/door/enter?door=${encodeURIComponent(c.doorId)}`;
+/** origin: the official origin that answered the last heartbeat (default: the config's main one). */
+export const playUrl = (c, origin = c.minexOrigin) => `${origin}/horizon/door/enter?door=${encodeURIComponent(c.doorId)}`;
 
-/** The landing page. status: active | pending | suspended | unknown. */
-export function landingPage(c, status) {
+/** The landing page. status: active | pending | suspended | unknown. origin: the official origin that answered. */
+export function landingPage(c, status, origin = c.minexOrigin) {
+  if (!originOk(origin, { allowHttpLoopback: true })) origin = c.minexOrigin;
   const w = WORDS[c.lang.slice(0, 2)] || WORDS.en;
   const open = status === 'active';
   const note = open ? `<p class="ok">${esc(w.open)}</p>` : `<div class="note"><b>${esc(w[status] || w.unknown)}</b><p>${esc(w[`${status}Text`] || w.unknownText)}</p></div>`;
   return `<!doctype html><html lang="${esc(c.lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>${esc(c.name)} · MineX</title><link rel="stylesheet" href="/assets/door.css"></head>
 <body data-door-status="${esc(status)}"><main><h1>${esc(c.name)}</h1>${c.tagline ? `<p class="tag">${esc(c.tagline)}</p>` : ''}
-${open ? `<a class="play" href="${esc(playUrl(c))}">${esc(w.play)}</a>` : `<span class="play off" aria-disabled="true">${esc(w.play)}</span>`}
+${open ? `<a class="play" href="${esc(playUrl(c, origin))}">${esc(w.play)}</a>` : `<span class="play off" aria-disabled="true">${esc(w.play)}</span>`}
 ${note}${c.about ? `<p>${esc(c.about)}</p>` : ''}<h2>${esc(w.how)}</h2><p>${esc(w.howText)}</p>
-<p><a href="${esc(c.minexOrigin)}/horizon/">${esc(w.official)}</a></p></main><footer>${esc(w.foot)}</footer></body></html>`;
+<p><a href="${esc(origin)}/horizon/">${esc(w.official)}</a></p></main><footer>${esc(w.foot)}</footer></body></html>`;
 }

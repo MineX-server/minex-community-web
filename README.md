@@ -29,6 +29,8 @@ If one website closes or becomes unavailable in a region, a player should be abl
 
 That makes access less dependent on a single website and gives communities a real part in keeping MineX reachable. It does not make the shared game independent of MineX's servers. The aim is resilience at the web entrance while everyone still plays together.
 
+**Today every door still goes through MineX's own domain** for sign-in and the game. A door keeps working when another community's site goes down, not when MineX's domain does. Doors can already fall back to other official MineX domains signed by MineX's key; MineX's side of that is the next step. See [official fallback domains](docs/official-domains.md).
+
 ## Try what exists now
 
 You need Git and Python 3.10 or later. This starts a **preview page**, not the game:
