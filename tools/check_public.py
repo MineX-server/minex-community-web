@@ -25,6 +25,26 @@ GAME_FILE_NAMES = {"gameplay-facts.json", "pack.mcmeta", "version_manifest.json"
 GAME_FILE_DIRS = ({"assets", "minecraft"}, {"data", "minecraft"}, {".minecraft"}, {"horizon-client"})
 
 
+# MineX's page layer for community copies may carry a few pictures and fonts: only these kinds, only in that folder,
+# only when the file really is that kind (its first bytes), and small. Everything else must be text.
+BINARY_ASSET_DIR = "kit/minex-layer/public/"
+BINARY_MAGIC = {".png": (b"\x89PNG\r\n\x1a\n",), ".webp": (b"RIFF",), ".woff2": (b"wOF2",), ".ttf": (b"\x00\x01\x00\x00", b"true")}
+BINARY_MAX_BYTES = 512 * 1024
+
+
+def binary_asset_reason(item, relative):
+    """None for an allowed picture or font; a reason for anything else that is not text."""
+    suffix = PurePosixPath(relative).suffix.lower()
+    if not relative.startswith(BINARY_ASSET_DIR) or suffix not in BINARY_MAGIC:
+        return "unreadable or non-text content"
+    data = item.read_bytes()
+    if len(data) > BINARY_MAX_BYTES:
+        return "binary asset too large"
+    if not data.startswith(BINARY_MAGIC[suffix]) or (suffix == ".webp" and data[8:12] != b"WEBP"):
+        return "binary asset is not what its name says"
+    return None
+
+
 def game_file_reason(relative):
     path = PurePosixPath(relative)
     name = path.name.lower()
@@ -86,7 +106,9 @@ def check(root=ROOT):
         try:
             text = item.read_text(encoding="utf-8")
         except (OSError, UnicodeError):
-            errors.append(f"{name}: unreadable or non-text content")
+            reason = binary_asset_reason(item, name) if item.is_file() else "unreadable or non-text content"
+            if reason:
+                errors.append(f"{name}: {reason}")
             continue
         for label, pattern in PATTERNS.items():
             if pattern.search(text):

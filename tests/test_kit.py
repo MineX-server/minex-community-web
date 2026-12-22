@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT = ROOT / "kit"
-STATUSES = {"public", "operator", "minex-pending", "minex-service", "not-included"}
+STATUSES = {"public", "operator", "minex-layer", "minex-pending", "minex-service", "not-included"}
 
 
 class KitPiecesTests(unittest.TestCase):
@@ -45,6 +45,16 @@ class KitPiecesTests(unittest.TestCase):
             for word in ("watut", "punchy", ".mxp"):
                 self.assertFalse(any(word in name for name in names), word)
 
+    def test_layer_checksums_match_the_files(self):
+        import hashlib
+        layer = KIT / "minex-layer" / "public"
+        listed = {}
+        for line in (KIT / "minex-layer" / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+            digest, name = line.split("  ", 1)
+            listed[name] = digest
+        actual = {p.relative_to(layer).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in layer.rglob("*") if p.is_file()}
+        self.assertEqual(listed, actual, "run: (cd kit/minex-layer/public && find . -type f | sed 's#^./##' | sort | xargs sha256sum > ../SHA256SUMS)")
+
 
 class AssembleTests(unittest.TestCase):
     def run_script(self, *args):
@@ -56,7 +66,7 @@ class AssembleTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("484c3a56fa9c", result.stdout)
         self.assertIn("[operator] Prepared game resources", result.stdout)
-        self.assertIn("door test-door, entrance wss://play.minex.gg", result.stdout)
+        self.assertIn("door test-door, name '', entrance wss://play.minex.gg", result.stdout)
         self.assertEqual(sorted(path.name for path in KIT.iterdir()), before)
 
     def test_bad_door_and_entrance_are_refused(self):

@@ -4,7 +4,8 @@
   "statuses": {
     "public": "Take it now from its public source. MineX does not host it.",
     "operator": "The operator's own step, outside this kit and outside MineX.",
-    "minex-pending": "MineX's own layer. Published in this repository once MineX approves it; until then the kit runs without it.",
+    "minex-layer": "MineX's own layer, in this repository (kit/minex-layer/ or kit/engine-patches/).",
+    "minex-pending": "MineX's own layer, not in this repository yet; the kit runs without it.",
     "minex-service": "Runs on MineX's servers. Never shipped to the operator.",
     "not-included": "Its licence does not allow MineX to give it to other websites. The game runs without it."
   },
@@ -54,14 +55,14 @@
     {
       "id": "shaders",
       "name": "Shader packs Lumina full and lite, with MineX's fix for Chrome (0.6.0-minex1)",
-      "source": "Lumina 0.6.0 by cosmo-jar; MineX's changed copy in kit/minex-layer/ with its licence",
+      "source": "Lumina 0.6.0 by cosmo-jar; MineX's changed sources in kit/minex-layer/shaders-src/ (packed by assemble.sh)",
       "licence": "GPL-3.0",
-      "status": "minex-pending",
+      "status": "minex-layer",
       "provider": "cosmo-jar, changed by MineX"
     },
     {
       "id": "items3d",
-      "name": "3D held items (Actually 3D Stuff 1.5), computers only",
+      "name": "3D held items (Actually 3D Stuff 1.5), computers only; not installed by the layer yet",
       "source": "https://modrinth.com/resourcepack/actually-3d-stuff",
       "licence": "MIT (as listed on its project page)",
       "status": "public",
@@ -70,25 +71,25 @@
     {
       "id": "font",
       "name": "Monocraft font for MineX's menus",
-      "source": "https://github.com/IdreesInc/Monocraft",
+      "source": "https://github.com/IdreesInc/Monocraft (a copy with its licence in kit/minex-layer/public/front/)",
       "licence": "SIL Open Font License 1.1",
-      "status": "public",
+      "status": "minex-layer",
       "provider": "Idrees Hassan"
     },
     {
       "id": "minex-menu",
-      "name": "MineX's main menu: PLAY, account card, options, controls, quality",
+      "name": "MineX's menu for community copies: PLAY, quality, sign-in in MineX's own window",
       "source": "kit/minex-layer/",
       "licence": "MineX's code under MIT; MineX's name, logo and art under TRADEMARKS.md",
-      "status": "minex-pending",
+      "status": "minex-layer",
       "provider": "MineX"
     },
     {
       "id": "gather-hud",
-      "name": "MineX Gather on the web: corner resources, +1 gains, portrait and stats, talk button, Toly's menu, hunger card",
+      "name": "MineX Gather on the web: corner resources, +1 gains, portrait and stats, talk button, Toly's topics, hunger card",
       "source": "kit/minex-layer/",
       "licence": "MIT (MineX's own code and art)",
-      "status": "minex-pending",
+      "status": "minex-layer",
       "provider": "MineX"
     },
     {

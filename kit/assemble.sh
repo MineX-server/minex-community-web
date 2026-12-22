@@ -16,6 +16,7 @@ KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK="$KIT_DIR/work"
 OUT="$KIT_DIR/out/site"
 DOOR=""
+NAME=""
 ENTRANCE="wss://play.minex.gg"
 SIGN_IN="https://minex.gg"
 BUILD=0
@@ -24,13 +25,15 @@ DRY=0
 usage() {
   sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
   echo
-  echo "Options: --door ID (from MineX), --build, --work DIR (default kit/work), --out DIR (default kit/out/site),"
+  echo "Options: --door ID (from MineX), --name \"Your community\" (shown in the menu), --build,"
+  echo "         --work DIR (default kit/work), --out DIR (default kit/out/site),"
   echo "         --dry-run (print the steps only, no network, nothing written)"
 }
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --door) DOOR="${2:-}"; shift 2 ;;
+    --name) NAME="${2:-}"; shift 2 ;;
     --work) WORK="${2:-}"; shift 2 ;;
     --out) OUT="${2:-}"; shift 2 ;;
     --entrance) ENTRANCE="${2:-}"; shift 2 ;;
@@ -46,6 +49,9 @@ if [ -z "$DOOR" ]; then
 fi
 if ! [[ "$DOOR" =~ ^[a-z0-9][a-z0-9-]{1,62}$ ]]; then
   echo "The door id has lowercase letters, digits and hyphens only." >&2; exit 2
+fi
+if [ ${#NAME} -gt 40 ] || [[ "$NAME" =~ [\<\>\"] ]]; then
+  echo "The community name has at most 40 characters and no < > or quotes." >&2; exit 2
 fi
 if ! [[ "$ENTRANCE" =~ ^wss://[a-z0-9.-]+(:[0-9]+)?$ ]]; then
   echo "The entrance must be a wss:// address with no path." >&2; exit 2
@@ -67,6 +73,7 @@ shopt -s nullglob
 PATCHES=("$KIT_DIR"/engine-patches/*.patch)
 shopt -u nullglob
 LAYER="$KIT_DIR/minex-layer/public"
+SHADERS_SRC="$KIT_DIR/minex-layer/shaders-src"
 ENGINE_DIR="$WORK/horizon-web"
 PACKAGE="$ENGINE_DIR/web/out/horizon-web"
 
@@ -133,16 +140,35 @@ run cp -a "$PACKAGE/." "$OUT/"
 if [ -d "$LAYER" ]; then
   note "Adding MineX's page layer from kit/minex-layer/public/"
   run cp -a "$LAYER/." "$OUT/"
+  if [ -d "$SHADERS_SRC" ]; then
+    note "Packing the shader packs from their sources (kit/minex-layer/shaders-src/)"
+    if [ "$DRY" = 1 ]; then
+      printf '    $ pack %s/<pack> -> %s/shaders/<pack>.hshader\n' "$SHADERS_SRC" "$OUT"
+    else
+      python3 -I - "$SHADERS_SRC" "$OUT/shaders" <<'PY'
+import sys, zipfile
+from pathlib import Path
+src, out = Path(sys.argv[1]), Path(sys.argv[2])
+out.mkdir(parents=True, exist_ok=True)
+for pack in sorted(p for p in src.iterdir() if p.is_dir()):
+    with zipfile.ZipFile(out / f"{pack.name}.hshader", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(p for p in pack.rglob("*") if p.is_file()):
+            info = zipfile.ZipInfo(f.relative_to(pack).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, f.read_bytes())
+PY
+    fi
+  fi
 else
   note "MineX's page layer is not published yet: the site is plain Horizon web for now."
 fi
 if [ "$DRY" = 1 ]; then
-  note "minex-config.json: door $DOOR, entrance $ENTRANCE, sign-in $SIGN_IN"
+  note "minex-config.json: door $DOOR, name '$NAME', entrance $ENTRANCE, sign-in $SIGN_IN"
 else
-  python3 -I - "$OUT/minex-config.json" "$DOOR" "$ENTRANCE" "$SIGN_IN" "$ENGINE_REF" "${#PATCHES[@]}" <<'PY'
+  python3 -I - "$OUT/minex-config.json" "$DOOR" "$ENTRANCE" "$SIGN_IN" "$ENGINE_REF" "${#PATCHES[@]}" "$NAME" <<'PY'
 import json, sys
-path, door, entrance, sign_in, ref, patches = sys.argv[1:]
-config = {"door": door, "entrance": entrance, "signIn": sign_in, "realm": "smp", "via": "gather",
+path, door, entrance, sign_in, ref, patches, name = sys.argv[1:]
+config = {"door": door, "name": name, "entrance": entrance, "signIn": sign_in, "realm": "smp", "via": "gather",
           "engine": {"ref": ref, "minexPatches": int(patches)}}
 with open(path, "w", encoding="utf-8") as out:
     json.dump(config, out, indent=2)

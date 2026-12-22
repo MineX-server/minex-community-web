@@ -39,15 +39,12 @@ inicia sesión en la web de MineX, acepta entrar por esa comunidad, y la comunid
 
 ## 4. Publicar la capa de MineX
 
-Lo publica MineX en este repositorio, cuando lo apruebe:
-
-| Qué | Dónde | Nota |
+| Qué | Dónde | Estado |
 | --- | --- | --- |
-| Capa del motor | `kit/engine-patches/` | Serie de cambios sobre el commit fijado de Horizon web, sin las dos piezas que no se pueden dar |
-| Menú de MineX | `kit/minex-layer/public/` | Con el inicio de sesión por ventana de minex.gg y `minex-config.json` |
-| Panel de Gather | `kit/minex-layer/public/` | Sin cambios respecto a gather.minex.gg |
-| Lumina con el arreglo de MineX | `kit/minex-layer/public/shaders/` | Con su licencia GPL-3.0 y el código cambiado |
-| Hashes de lo publicado | `kit/minex-layer/hashes.json` | Para que `tools/check_site.py` compruebe cada web |
+| Menú, inicio de sesión por ventana, panel de Gather, sombreado | `kit/minex-layer/` | Publicado, sin probar de principio a fin |
+| Lista de hashes para `tools/check_site.py` | `kit/minex-layer/SHA256SUMS` | Publicada |
+| Capa del motor | `kit/engine-patches/` | Preparada sin las dos piezas que no se pueden dar; falta comprobar que compila |
+| Películas de Toly | — | Pendiente de revisar sus modelos |
 
 ## 5. Licencias que hay que resolver antes
 
