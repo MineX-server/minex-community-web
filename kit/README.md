@@ -24,7 +24,7 @@ La lista completa, con versiones fijas y licencias, está en [`pieces.json`](pie
 | --- | --- | --- |
 | Motor Horizon web | [nobuildersnotools/horizon-web](https://github.com/nobuildersnotools/horizon-web), commit `484c3a56` | Público |
 | Recursos del juego | Tu propia copia de Minecraft: Java Edition 26.3, con la guía de Horizon web | Paso tuyo, fuera del kit |
-| Capa de MineX en el motor (ganchos de la página, burbujas de chat, minimapa, zoom) | `kit/engine-patches/` | Pendiente de publicar |
+| Capa de MineX en el motor (ganchos de la página, burbujas de chat, minimapa, zoom) | [`kit/engine-patches/`](engine-patches/README.md) | En este repositorio |
 | Sombreado Lumina (completo y ligero) | Lumina 0.6.0 de cosmo-jar, con el arreglo de MineX para Chrome | En este repositorio |
 | Menú de MineX, inicio de sesión por ventana de MineX, panel de Gather | [`kit/minex-layer/`](minex-layer/README.md) | En este repositorio |
 | Fuentes Monocraft y Press Start 2P | Copias con su licencia en `kit/minex-layer/` | En este repositorio |
@@ -32,8 +32,7 @@ La lista completa, con versiones fijas y licencias, está en [`pieces.json`](pie
 | Entrada al juego, inicio de sesión, paquete de recursos del servidor, caras de jugadores | Servidores de MineX | Aún no abierto |
 | Animaciones al andar y correr, marcas de «está escribiendo» | No se incluyen | Su licencia solo cubre la web de MineX |
 
-«Pendiente de publicar» quiere decir que MineX lo tiene hecho y funcionando en gather.minex.gg, pero aún no lo ha subido
-aquí. Sin la capa del motor, el menú carga pero avisa de que no puede entrar a MineX.
+Las piezas de MineX están publicadas, pero todavía no se han probado juntas en un navegador: falta la entrada de MineX.
 
 ## Cómo lo monta un operador
 
@@ -50,8 +49,7 @@ aquí. Sin la capa del motor, el menú carga pero avisa de que no puede entrar a
    kit/assemble.sh --door TU-PUERTA --name "Tu comunidad" --build
    ```
 
-   Descarga Horizon web en el commit fijado y comprueba que es ese. Después aplica la capa de MineX en el motor si ya
-   está publicada, compila con el propio script de Horizon web, añade el menú y el panel de MineX y escribe
+   Descarga Horizon web en el commit fijado y comprueba que es ese. Después aplica la capa de MineX en el motor, compila con el propio script de Horizon web, añade el menú y el panel de MineX y escribe
    `minex-config.json`. El resultado queda en `kit/out/site/`. Con `--dry-run` solo enseña los pasos.
 5. **Sírvelo** con las cabeceras de aislamiento que necesita el motor (COOP y COEP). Hay ejemplos para [nginx](serve/nginx.conf.example) y [Caddy](serve/Caddyfile.example).
 6. **Comprueba** que tu web sirve la capa de MineX sin cambios:

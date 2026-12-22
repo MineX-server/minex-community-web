@@ -99,3 +99,5 @@ kit/minex-layer/shaders-src/lumina/post/atmosphere.wgsl
 kit/minex-layer/shaders-src/lumina/post/grade.wgsl
 kit/minex-layer/shaders-src/lumina/sky.wgsl
 kit/minex-layer/SHA256SUMS
+kit/engine-patches/0001-minex-engine-layer.patch
+kit/engine-patches/licenses/TalkBubbles-MIT.txt

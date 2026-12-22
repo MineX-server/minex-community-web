@@ -31,9 +31,9 @@
     {
       "id": "engine-layer",
       "name": "MineX engine layer: page hooks (HUD lines, chat, player state, plugin channels, portrait, camera view, ghost blocks, options, join pacing, touch, server resource packs)",
-      "source": "kit/engine-patches/ (a patch series on the engine commit above)",
+      "source": "kit/engine-patches/0001-minex-engine-layer.patch (one patch on the engine commit above)",
       "licence": "LGPL-3.0-or-later, as the engine",
-      "status": "minex-pending",
+      "status": "minex-layer",
       "provider": "MineX"
     },
     {
@@ -41,7 +41,7 @@
       "name": "Chat bubbles over players' heads (port of Talk Bubbles)",
       "source": "https://github.com/Globox1997/TalkBubbles (idea and rules); the port ships in the engine layer",
       "licence": "MIT",
-      "status": "minex-pending",
+      "status": "minex-layer",
       "provider": "MineX, credit to Globox1997"
     },
     {
@@ -49,7 +49,7 @@
       "name": "Minimap and zoom (Horizon's official native mods)",
       "source": "Horizon's mod catalogue; installed by the engine layer",
       "licence": "MIT",
-      "status": "minex-pending",
+      "status": "minex-layer",
       "provider": "Horizon team"
     },
     {

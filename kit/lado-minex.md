@@ -45,7 +45,7 @@ inicia sesión en la web de MineX, acepta entrar por esa comunidad, y la comunid
 | --- | --- | --- |
 | Menú, inicio de sesión por ventana, panel de Gather, sombreado | `kit/minex-layer/` | Publicado, sin probar de principio a fin |
 | Lista de hashes para `tools/check_site.py` | `kit/minex-layer/SHA256SUMS` | Publicada |
-| Capa del motor | `kit/engine-patches/` | Preparada sin las dos piezas que no se pueden dar; falta comprobar que compila |
+| Capa del motor | `kit/engine-patches/` | Publicada sin las dos piezas que no se pueden dar; compila, falta probarla en un navegador |
 | Películas de Toly | — | Pendiente de revisar sus modelos |
 
 ## 5. Licencias que hay que resolver antes
