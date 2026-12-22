@@ -26,6 +26,7 @@
 7. [Lo que ya se inventó: investigación](portal/06-lo-que-ya-se-invento.md)
 8. [Preguntas frecuentes](portal/07-preguntas-frecuentes.md)
 9. [Plan por fases](portal/08-plan-por-fases.md)
+10. [Kit: tu propia copia de gather.minex.gg](../kit/README.md) · [lo que falta en el lado de MineX](../kit/lado-minex.md)
 
 ## Policies / Normas
 

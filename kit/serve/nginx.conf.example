@@ -1,0 +1,26 @@
+# Example nginx site for a community copy built with kit/assemble.sh.
+# Replace example.org with your domain and the root with the folder assemble.sh made.
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name example.org;
+
+    # Your certificate (for example from Let's Encrypt).
+    ssl_certificate     /path/to/fullchain.pem;
+    ssl_certificate_key /path/to/privkey.pem;
+
+    root /srv/minex-copy/site;
+    index index.html;
+
+    # The engine's threads need a cross-origin isolated page.
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Embedder-Policy "require-corp" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+
+    # Big engine files: serve the precompressed copy when there is one.
+    gzip_static on;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

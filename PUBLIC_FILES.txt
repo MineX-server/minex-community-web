@@ -50,3 +50,13 @@ docs/portal/07-preguntas-frecuentes.md
 docs/portal/08-plan-por-fases.md
 tests/test_check_site.py
 tools/check_site.py
+.claude/skills/minex-kit/SKILL.md
+kit/README.md
+kit/lado-minex.md
+kit/pieces.json
+kit/assemble.sh
+kit/engine-patches/README.md
+kit/minex-layer/README.md
+kit/serve/nginx.conf.example
+kit/serve/Caddyfile.example
+tests/test_kit.py

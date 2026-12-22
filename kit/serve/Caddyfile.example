@@ -1,0 +1,12 @@
+# Example Caddy site for a community copy built with kit/assemble.sh.
+# Caddy gets the HTTPS certificate by itself. Replace example.org and the root.
+example.org {
+	root * /srv/minex-copy/site
+	encode zstd gzip
+	header {
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Embedder-Policy "require-corp"
+		Cross-Origin-Resource-Policy "same-origin"
+	}
+	file_server
+}
