@@ -1,6 +1,7 @@
 // MineX Gather's corner panel for web players, from MineX's own page (MineXonRust shell/gather-web.js, 2026-12-16),
-// changed for community copies (kit/minex-layer/README.md): no USD market or MineX Scan link, no Item Manager (the
-// wallet's screen), no diagnostics sent, player heads through MineX's entrance, Toly's topics as chat (no films).
+// changed for community copies (kit/minex-layer/README.md): the market's USD choice opens MineX Scan only (no local
+// test address), no Item Manager (the wallet's screen), no diagnostics sent, player heads through MineX's entrance,
+// Toly's topics as chat (no films).
 // MineX Gather for web players on the SMP (docs/features/gather-web.md). Only the Rust web client runs this page, so
 // the zone gets what a Minecraft launcher cannot show:
 //  - the resources in the top-left corner (an RTS-style panel: icon, amount rolling up, a bump and a flying "+N" on
@@ -18,11 +19,30 @@ import { createSfx, stepsFor } from "./gather-sfx.js";
 
 export const CHANNEL = "minex:gather";
 
-// Community copies (kit/README.md): no market window here. The USD market and its review on MineX Scan open only on
-// MineX's own site, so a community page never shows a money link, an address or an amount. The server's own screens
-// (the auction house, the stalls) still work in the game as for every player.
-export function marketLink() { return null; }
-export function marketOptions() { return null; }
+// A game packet can select a view, never a destination, address, order or amount. Community copies: the only
+// destination is MineX Scan, MineX's own site, where the player reviews and confirms in a new tab that this page
+// cannot reach (no opener, no referrer). This page never sees a wallet, an amount or a payment.
+export const SCAN_ORIGIN = "https://scan.minex.gg";
+export function marketLink(message) {
+  const { intent, network } = message ?? {};
+  if (!["sell", "buy"].includes(intent) || !["devnet", "mainnet-beta"].includes(network)) return null;
+  return SCAN_ORIGIN + "/gather?view=market&action=" + intent + "&test=" + (network === "mainnet-beta" ? "0" : "1");
+}
+
+// Only the intent comes from the server. Both commands and all destinations stay local.
+export function marketOptions(message, hostname) {
+  const href = marketLink(message, hostname);
+  if (!href) return null;
+  const selling = message.intent === "sell", choose = message.choose === true;
+  return {
+    href,
+    title: choose ? (selling ? "Sell items" : "Buy items") : (selling ? "Sell a Gather lot" : "Buy a Gather lot"),
+    coins: choose ? (selling ? "/gather coins sell" : "/gather coins buy") : null,
+    primary: selling ? "Sell items for SMP coins" : "Buy items with SMP coins",
+    other: selling ? "Sell to other players for USD" : "Buy from other players with USD",
+    testOnly: message.network !== "mainnet-beta",
+  };
+}
 
 // ---- pure helpers (tests/gather-web.test.mjs) -------------------------------------------------------------------------
 
@@ -525,8 +545,10 @@ export function start({ glue, touch = false, name = "", search = location.search
     if (!managed || m.marketMenu !== 1) {
       requestedMenu = false;
       if (market?.isOpen()) market.close(false);
+    } else if (!requestedMenu) {
+      // Once per visit. An old server never sees this command.
+      try { glue.horizon_send_chat("/gather marketui 1"); requestedMenu = true; } catch {}
     }
-    // Community copies never ask the plugin for the market window: the server keeps its own screens.
     res.querySelector(".full-msg").textContent = managed ? "BAG FULL" : "BAG FULL! Sell at the green stall";
     cave = !zone && !!m.cave;           // 0.3.13: the Mob Cave (no panel there, but its sounds)
     if (cave) lastPos = null;
@@ -563,7 +585,56 @@ export function start({ glue, touch = false, name = "", search = location.search
   }
   const guide = makeGuide({ glue, touch });
   let market;
-  function openMarket() {}   // community copies: no market window (see marketOptions)
+  function openMarket(m) {
+    const opt = marketOptions(m, location.hostname);
+    if (!opt || guide.isOpen() || asker.isOpen() || market?.isOpen()) return;
+    market ??= makeGuide({ glue, touch, id: "gw-market", title: "Gather market", text: "", topics: [] });
+    const el = document.getElementById("gw-market");
+    const heading = el.querySelector("h2");
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    heading.id = "gw-market-title";
+    el.setAttribute("aria-labelledby", heading.id);
+    heading.textContent = opt.title;
+    el.querySelector("p").textContent = opt.coins ? "" : "Review the details in MineX Scan.";
+    const grid = el.querySelector(".grid");
+    grid.replaceChildren();
+    const add = (node, art, label, detail) => {
+      if (art) {
+        const stamp = document.createElement("span");
+        stamp.setAttribute("aria-hidden", "true");
+        stamp.innerHTML = icon(art);
+        node.append(stamp);
+      }
+      const content = document.createElement("div");
+      const name = document.createElement("b"), hint = document.createElement("small");
+      name.textContent = label;
+      hint.textContent = detail;
+      content.append(name, hint);
+      node.append(content);
+      grid.append(node);
+    };
+    if (opt.coins) {
+      const coin = document.createElement("button");
+      coin.type = "button";
+      add(coin, "coins", opt.primary, "Regular items · Continue in game");
+      coin.addEventListener("click", (e) => {
+        e.stopPropagation();
+        market.close(false);
+        setTimeout(() => { try { glue.horizon_send_chat(opt.coins); } catch {} }, 310);
+      }, { once: true });
+    }
+    const link = document.createElement("a");
+    link.className = "gw-scan-link";
+    link.href = opt.href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    add(link, null, opt.other, "Gather bag only · Open Scan" + (opt.testOnly ? " · Test only, no real money" : ""));
+    // A new tab owns focus. Only a click back in the game can recapture the pointer.
+    link.addEventListener("click", () => setTimeout(() => market.close(false), 0), { once: true });
+    market.open();
+    grid.firstElementChild.focus();
+  }
   const handlers = { state: onState, gatherMarket: openMarket, bag: (m) => { if (managedBag) bagSnapshot = updateManagedBag(bagSnapshot, m); }, gain: onGain, hint: onHint, guide: () => guide.open(),
     ask: (m) => asker.open(m.kind === "amount" ? "amount" : "search", m.max), sfx: onSfx, sold: () => sfx.play("coins"), sfxvol: (m) => { if (Number.isFinite(+m.v)) { sfx.volume(+m.v / 100); sfx.play("click"); } },
     npcs: (m) => { npcs = npcList(m); } };   // the Item Manager NPC: the SMP's own Item Manager screen

@@ -27,15 +27,17 @@ con el motor de MineX.
   recibe un código de un solo uso (PKCE) que cambia por un ticket de juego de 30 segundos.
 - **El ticket nunca va en una dirección.** Va en los subprotocolos del único socket que el motor abre a la entrada, y
   se usa una vez.
-- **Nada de dinero ni cartera.** Sin mercado en USD, sin enlace a MineX Scan, sin la pantalla del Item Manager (la de
-  la cartera) y sin pedir al plugin la ventana del mercado. Las pantallas del propio servidor siguen funcionando igual.
+- **El mercado en USD se confirma en MineX Scan.** La ventana del mercado de Gather ofrece las monedas del juego y un
+  enlace a MineX Scan, la web de MineX, en una pestaña nueva que esta página no puede tocar. Ahí el jugador revisa y
+  confirma. La página nunca ve una cartera, un importe ni un pago; el servidor solo elige si es compra o venta.
+- **Sin la pantalla del Item Manager** (la de la cartera) ni la dirección local de pruebas del mercado.
 - **Nada se manda a la comunidad.** Sin diagnósticos; las caras de los jugadores se piden a la entrada de MineX.
 - **La página limita a dónde puede mandar datos** (Content-Security-Policy): a sí misma y a los dominios de MineX.
 - **Fuera:** las animaciones al andar y correr, las marcas de «está escribiendo», las películas de Toly y la escena
   viva del menú.
 
-Una web ajena sigue controlando la página del juego y podría escribir comandos como si fuera el jugador. Por eso lo que
-mueve dinero tiene que confirmarse en minex.gg, en el lado de MineX.
+Una web ajena sigue controlando la página del juego y podría escribir comandos como si fuera el jugador. MineX aprueba y
+vigila a cada operador, y lo que mueve dinero real se confirma en MineX Scan, fuera de la web de la comunidad.
 
 **No cambies estos archivos.** `python3 tools/check_site.py https://tu-dominio kit/minex-layer/SHA256SUMS` compara tu web
 con los publicados.

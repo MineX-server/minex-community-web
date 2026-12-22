@@ -33,8 +33,10 @@ inicia sesión en la web de MineX, acepta entrar por esa comunidad, y la comunid
 
 - Los mensajes del canal de Gather y el panel de recursos ya viajan dentro de la conexión del juego, así que funcionan
   igual desde cualquier web.
-- Una web ajena controla la página del juego y puede escribir comandos como si fuera el jugador. Por eso, con la marca
-  de puerta, **todo lo que mueva dinero real, la cartera o retiradas se confirma en minex.gg**, nunca dentro del juego.
+- Una web ajena controla la página del juego y puede escribir comandos como si fuera el jugador. MineX aprueba y vigila
+  a cada operador, y **todo lo que mueva dinero real, la cartera o retiradas se confirma en MineX Scan o minex.gg**,
+  nunca dentro del juego. La capa ya abre el mercado en USD en MineX Scan; Scan tiene que pedir la confirmación con la
+  sesión de MineX, no con nada que venga de la página.
 - Las monedas del juego y la casa de subastas pueden seguir dentro del juego, con límites por sesión de puerta.
 
 ## 4. Publicar la capa de MineX

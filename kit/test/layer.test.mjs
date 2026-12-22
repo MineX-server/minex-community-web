@@ -59,13 +59,20 @@ test("sign-in happens on MineX's page with PKCE, and only this tab's answer from
   assert.equal(checkTicket({ ticket: "x", player: "Steve" }), null);
 });
 
-test("no money, wallet or Scan link in the community copy of Gather", () => {
-  assert.equal(marketLink({ intent: "sell", network: "mainnet-beta" }, "x"), null);
-  assert.equal(marketOptions({ intent: "buy", network: "devnet", choose: true }, "x"), null);
+test("the USD market only opens MineX Scan, in a tab this page cannot reach; no wallet screen", () => {
+  assert.equal(marketLink({ intent: "sell", network: "mainnet-beta" }), "https://scan.minex.gg/gather?view=market&action=sell&test=0");
+  assert.equal(marketLink({ intent: "buy", network: "devnet" }), "https://scan.minex.gg/gather?view=market&action=buy&test=1");
+  for (const bad of [{ intent: "sell", network: "devnet-local" }, { intent: "buy&price=1", network: "devnet" }, { intent: "sell", network: "x" }, null])
+    assert.equal(marketLink(bad), null);
+  const opt = marketOptions({ intent: "buy", network: "mainnet-beta", choose: true, url: "https://evil.example", amount: "100" });
+  assert.equal(new URL(opt.href).origin, "https://scan.minex.gg");
+  assert.equal(opt.coins, "/gather coins buy");
   assert.ok(!Object.hasOwn(NPC_ACTIONS, "items"));
-  for (const [, cmd] of Object.values(NPC_ACTIONS)) assert.doesNotMatch(cmd, /mxopen|wallet|marketui|coins/);
+  for (const [, cmd] of Object.values(NPC_ACTIONS)) assert.doesNotMatch(cmd, /mxopen|wallet/);
+  const gw = readFileSync(join(LAYER, "gather-web.js"), "utf8");
+  assert.match(gw, /link\.rel = "noopener noreferrer"/);
   for (const [f, t] of texts) {
-    for (const bad of [/scan\.minex\.gg/, /127\.0\.0\.1/, /localhost/, /\/gather marketui/, /mxopen items/, /\/api\/account/, /\/api\/wallet/])
+    for (const bad of [/127\.0\.0\.1/, /localhost/, /mxopen items/, /\/api\/account/, /\/api\/wallet/, /\/horizon\/diag/])
       assert.doesNotMatch(t, bad, `${f}: ${bad}`);
   }
 });
