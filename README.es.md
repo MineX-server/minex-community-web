@@ -65,7 +65,7 @@ La [hoja de ruta](docs/roadmap.md) muestra qué debemos construir y probar antes
 | Forma de entrar | Quién sirve la página del juego | Estado |
 | --- | --- | --- |
 | **Puerta** (`door/`) | MineX | Construida y probada; apagada hasta que MineX apruebe una puerta. [Guía de instalación](docs/install.md) |
-| **Cliente web** | Una comunidad o un tercero, conectado a `wss://play.minex.gg` | Propuesta; todavía no se puede jugar así. [Propuesta](docs/portal/README.md) · [plan por fases](docs/portal/08-plan-por-fases.md) |
+| **Cliente web** | Una comunidad o un tercero, conectado a `wss://play.minex.gg` | Propuesta; todavía no se puede jugar así. [Propuesta](docs/portal/README.md) · [plan por fases](docs/portal/08-plan-por-fases.md) · [kit para una copia de gather.minex.gg](kit/README.md) |
 
 ## ¿Por qué código abierto y Solana?
 

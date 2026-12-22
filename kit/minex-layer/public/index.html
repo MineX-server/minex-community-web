@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin">
+<!-- MineX's layer for community copies (kit/README.md). Data may only go to this site and to MineX's own endpoints. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://play.minex.gg wss://play.minex.gg https://minex.gg https://map.minex.gg; img-src 'self' data: blob: https://textures.minecraft.net; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>MineX</title>
+<link rel="icon" href="minex-logo.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body > canvas { display: block; width: 100vw !important; height: 100vh !important; outline: none; }
+  #status { position: fixed; left: 0; right: 0; bottom: 8px; color: #ddd; font: 13px/1.4 system-ui, sans-serif;
+    text-align: center; pointer-events: none; white-space: pre-line; }
+  #status:empty { display: none; }
+</style>
+</head>
+<body>
+<div id="status"></div>
+<script type="module" src="community.js"></script>
+</body>
+</html>

@@ -24,3 +24,5 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Run door package tests
         run: node --version && node --test door/test/door.test.mjs
+      - name: Run MineX layer tests
+        run: node --test kit/test/layer.test.mjs

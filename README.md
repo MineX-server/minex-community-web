@@ -65,7 +65,7 @@ The [roadmap](docs/roadmap.md) lists the work and tests needed before we can say
 | Way in | Who serves the game page | Status |
 | --- | --- | --- |
 | **Door** (`door/`) | MineX | Built and tested; off until MineX approves a door. [Install guide](docs/install.md) |
-| **Web client** | A community or a third party, connected to `wss://play.minex.gg` | Proposal; you cannot play this way yet. [Proposal, in Spanish](docs/portal/README.md) · [phase plan](docs/portal/08-plan-por-fases.md) |
+| **Web client** | A community or a third party, connected to `wss://play.minex.gg` | Proposal; you cannot play this way yet. [Proposal, in Spanish](docs/portal/README.md) · [phase plan](docs/portal/08-plan-por-fases.md) · [kit for a copy of gather.minex.gg](kit/README.md) |
 
 ## Why open source and Solana?
 

@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "about": "Every piece of a community copy of MineX's web game (today on gather.minex.gg), where it comes from and who provides it. kit/assemble.sh reads this file.",
+  "statuses": {
+    "public": "Take it now from its public source. MineX does not host it.",
+    "operator": "The operator's own step, outside this kit and outside MineX.",
+    "minex-layer": "MineX's own layer, in this repository (kit/minex-layer/ or kit/engine-patches/).",
+    "minex-pending": "MineX's own layer, not in this repository yet; the kit runs without it.",
+    "minex-service": "Runs on MineX's servers. Never shipped to the operator.",
+    "not-included": "Its licence does not allow MineX to give it to other websites. The game runs without it."
+  },
+  "pieces": [
+    {
+      "id": "engine",
+      "name": "Horizon web (the game engine for the browser)",
+      "source": "https://github.com/nobuildersnotools/horizon-web",
+      "ref": "484c3a56fa9c55065633b67dd505c1a2ece20c08",
+      "ref_note": "Commit of 2026-10-31 on branch web: the base of MineX's own engine, so MineX's layer applies to it unchanged.",
+      "licence": "LGPL-3.0-or-later (code merged before the move from MIT stays MIT)",
+      "status": "public",
+      "provider": "Horizon web project"
+    },
+    {
+      "id": "game-resources",
+      "name": "Prepared game resources",
+      "source": "Horizon web's own build guide (web/README.md in that repository)",
+      "licence": "Mojang's, under the Minecraft EULA",
+      "status": "operator",
+      "provider": "The operator, from their own copy of Minecraft: Java Edition 26.3. Never from MineX and never in this repository."
+    },
+    {
+      "id": "engine-layer",
+      "name": "MineX engine layer: page hooks (HUD lines, chat, player state, plugin channels, portrait, camera view, ghost blocks, options, join pacing, touch, server resource packs)",
+      "source": "kit/engine-patches/0001-minex-engine-layer.patch (one patch on the engine commit above)",
+      "licence": "LGPL-3.0-or-later, as the engine",
+      "status": "minex-layer",
+      "provider": "MineX"
+    },
+    {
+      "id": "talk-bubbles",
+      "name": "Chat bubbles over players' heads (port of Talk Bubbles)",
+      "source": "https://github.com/Globox1997/TalkBubbles (idea and rules); the port ships in the engine layer",
+      "licence": "MIT",
+      "status": "minex-layer",
+      "provider": "MineX, credit to Globox1997"
+    },
+    {
+      "id": "native-mods",
+      "name": "Minimap and zoom (Horizon's official native mods)",
+      "source": "Horizon's mod catalogue; installed by the engine layer",
+      "licence": "MIT",
+      "status": "minex-layer",
+      "provider": "Horizon team"
+    },
+    {
+      "id": "shaders",
+      "name": "Shader packs Lumina full and lite, with MineX's fix for Chrome (0.6.0-minex1)",
+      "source": "Lumina 0.6.0 by cosmo-jar; MineX's changed sources in kit/minex-layer/shaders-src/ (packed by assemble.sh)",
+      "licence": "GPL-3.0",
+      "status": "minex-layer",
+      "provider": "cosmo-jar, changed by MineX"
+    },
+    {
+      "id": "items3d",
+      "name": "3D held items (Actually 3D Stuff 1.5), computers only; not installed by the layer yet",
+      "source": "https://modrinth.com/resourcepack/actually-3d-stuff",
+      "licence": "MIT (as listed on its project page)",
+      "status": "public",
+      "provider": "Arch1vways"
+    },
+    {
+      "id": "font",
+      "name": "Monocraft font for MineX's menus",
+      "source": "https://github.com/IdreesInc/Monocraft (a copy with its licence in kit/minex-layer/public/front/)",
+      "licence": "SIL Open Font License 1.1",
+      "status": "minex-layer",
+      "provider": "Idrees Hassan"
+    },
+    {
+      "id": "minex-menu",
+      "name": "MineX's menu for community copies: PLAY, quality, sign-in in MineX's own window",
+      "source": "kit/minex-layer/",
+      "licence": "MineX's code under MIT; MineX's name, logo and art under TRADEMARKS.md",
+      "status": "minex-layer",
+      "provider": "MineX"
+    },
+    {
+      "id": "gather-hud",
+      "name": "MineX Gather on the web: corner resources, +1 gains, portrait and stats, talk button, Toly's topics, hunger card",
+      "source": "kit/minex-layer/",
+      "licence": "MIT (MineX's own code and art)",
+      "status": "minex-layer",
+      "provider": "MineX"
+    },
+    {
+      "id": "gather-films",
+      "name": "Toly's short voiced films in Gather",
+      "source": "kit/minex-layer/ for the code; characters' models and voices served by MineX",
+      "licence": "under review before publishing",
+      "status": "minex-pending",
+      "provider": "MineX"
+    },
+    {
+      "id": "typing-indicator",
+      "name": "Who is typing, in a menu or away (the marks over players)",
+      "source": "MineX's port of a mod whose licence covers MineX's own site only",
+      "licence": "all rights reserved",
+      "status": "not-included",
+      "provider": "",
+      "alternative": "Chat bubbles still work. MineX can publish its own drawings for the same marks instead."
+    },
+    {
+      "id": "move-animations",
+      "name": "Walking, running and jumping animations",
+      "source": "MineX's port of a mod whose licence covers MineX's own site only",
+      "licence": "all rights reserved",
+      "status": "not-included",
+      "provider": "",
+      "alternative": "The engine uses Minecraft's own movement without them. Needs the authors' written permission for community sites."
+    },
+    {
+      "id": "menu-scene",
+      "name": "The living menu scene and the arrival film",
+      "source": "MineX's engine and page",
+      "licence": "under review before publishing",
+      "status": "not-included",
+      "provider": "",
+      "alternative": "The plain MineX menu over its picture works without it."
+    },
+    {
+      "id": "entrance",
+      "name": "Game entrance wss://play.minex.gg (MineX network, Gather realm)",
+      "source": "MineX",
+      "licence": "service",
+      "status": "minex-service",
+      "provider": "MineX (not open yet)"
+    },
+    {
+      "id": "sign-in",
+      "name": "Sign-in on MineX's own site, with a one-time play ticket for the community page",
+      "source": "MineX door protocol (docs/door-protocol.md, thin tier)",
+      "licence": "service",
+      "status": "minex-service",
+      "provider": "MineX (pilot, not open yet)"
+    },
+    {
+      "id": "server-pack",
+      "name": "The SMP's server resource pack, player skins and Gather's live data",
+      "source": "MineX's entrance",
+      "licence": "service",
+      "status": "minex-service",
+      "provider": "MineX (not open yet)"
+    }
+  ]
+}
